@@ -23,4 +23,9 @@ if test:   # local test page: relative paths, optional click script appended
     open(os.path.join(ROOT, 'public', '_test.html'), 'w', encoding='utf-8').write(out)
 else:
     open(os.path.join(ROOT, 'public', 'index.html'), 'w', encoding='utf-8').write(out.replace('<!--TEST-->', ''))
+import datetime, subprocess
+if not test:
+    try: rev = subprocess.check_output(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'], text=True).strip()
+    except Exception: rev = '?'
+    open(os.path.join(ROOT, 'public', 'version.txt'), 'w').write('built ' + datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC') + ' on top of commit ' + rev + '\n')
 print('built', len(defs), 'components,', len(out) // 1024, 'KB')
