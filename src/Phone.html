@@ -29,9 +29,9 @@
 <div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line1}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line2}}"></div>
 
-<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); top: {{word0}}; transform: {{tW}}">writing</a>
-<a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.5s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oHead}}">about</a>
-<a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); top: {{word2}}; transform: {{tP}}">photos</a>
+<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word0}}; transform: {{tW}}; opacity: {{oWord}}; pointer-events: {{peWord}}">writing</a>
+<a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oWord}}; pointer-events: {{peWord}}">about</a>
+<a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word2}}; transform: {{tP}}; opacity: {{oWord}}; pointer-events: {{peWord}}">photos</a>
 </div>
 
 </div>
@@ -78,9 +78,10 @@ oP: sel === 'p' ? 1 : 0,
 oLine: sel ? 0 : 1,
 oPen: st.pen ? 1 : 0,
 oDim: st.pen ? 0 : 1,
-tW: sel === 'w' ? 'translateY(' + sec + 'px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
+oWord: sel ? 0 : 1, peWord: sel ? 'none' : 'auto',
+tW: sel === 'w' ? 'translateY(0px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
 tA: sel === 'w' ? 'translateY(' + (H - w1 + 40) + 'px)' : sel === 'p' ? 'translateY(-' + (w1 + 130) + 'px)' : 'translateY(0px)',
-tP: sel === 'p' ? 'translateY(-' + sec + 'px)' : (sel === 'w' || sel === 'a') ? 'translateY(' + (H - w2 + 40) + 'px)' : 'translateY(0px)',
+tP: sel === 'p' ? 'translateY(0px)' : (sel === 'w' || sel === 'a') ? 'translateY(' + (H - w2 + 40) + 'px)' : 'translateY(0px)',
 line0: '104px', line1: px(104 + sec), line2: px(104 + 2 * sec),
 word0: px(w0), word1: px(w1), word2: px(w2),
 pL: small ? '-137px' : px(pL), pT: small ? '104px' : '0px', pW: small ? '664px' : px(1448 * sp), pH: small ? '498px' : px(1086 * sp),
