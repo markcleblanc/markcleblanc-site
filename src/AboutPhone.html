@@ -1,0 +1,33 @@
+<template>
+<div style="width: 390px; box-sizing: border-box; background: #fefefe; color: #111111; font-family: Manrope, system-ui, sans-serif; padding-bottom: 56px">
+<div style="height: 104px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px">
+<a href="#" onClick="{{ home }}" style="color: #111111; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 16px 0">&larr; Home</a>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Mark LeBlanc</div>
+</div>
+<div style="position: relative; height: 470px; overflow: hidden">
+<img src="img/p09.jpg" alt="Pencil-style portrait of Mark LeBlanc in a shell jacket, holding a camera" style="position: absolute; left: -137px; top: 0; width: 664px; height: 498px">
+</div>
+<h1 style="margin: 0; padding: 30px 20px 26px; font-size: 72px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.95">about</h1>
+<div style="font-family: 'Shadows Into Light', 'Comic Sans MS', cursive; letter-spacing: 0.01em; padding: 0 20px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">I&#39;m a writer and photographer originally from south Louisiana, now living in Salt Lake City, Utah. I&#39;m also an engineer, though as I get older, I find myself wanting to spend a little less of my life being an engineer and a little more of it being an artist.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">I&#39;ve spent much of my adult life climbing, skiing, running and exploring the mountains with a camera. For about eight years, I worked professionally as an outdoor photographer, shooting for brands including Arc&#39;teryx and La Sportiva. My photography has appeared in Mountain Bike Action Magazine, and I&#39;ve written articles for Voilé Skis and Rhone Apparel.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">Eventually, I stepped away from professional photography because the camera had started to rob me of some of the joy that led me to pick it up in the first place. Wildlife photography changed that for me.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">I&#39;ve swum with orcas in Norway and humpback whales in French Polynesia, and in 2026 I finally made it to Kenya&#39;s Maasai Mara, somewhere I&#39;d dreamed of going since I was a little kid watching Animal Planet. I spent eight hours with a single cheetah one day in Kenya, and most of those hours weren&#39;t spent taking photos. I just enjoyed watching him go about his life. I came home with somewhere around 12,000 photographs and 50 pages of journal entries. Apparently, I had quite a bit to say about the experience.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">Much of my writing explores our relationship with the natural world and the more complicated parts of being human. I&#39;m interested in ambition, solitude, connection and the things we learn about ourselves through the experiences we pursue. Sometimes I write about climbing mountains in the Himalaya. Sometimes I write about how little I&#39;ve figured out about life at sea level.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">I publish personal essays through A Lot to Learn and am currently working on my first book, a memoir titled While My Lungs Have Air.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.42; color: #1c1c1c">I&#39;d love to spend more of my life telling stories, particularly those involving wildlife, conservation and our relationship with wild places. If you have a story or a project you think I&#39;d enjoy being part of, I&#39;d love to hear from you.</p>
+</div>
+<div style="padding: 40px 20px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<a href="mailto:connect@markcleblanc.com" style="color: #111111; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">connect@markcleblanc.com</a>
+<a href="https://markcleblanc.substack.com/" style="color: #111111; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">Newsletter &#8599;</a>
+<a href="#" style="color: #111111; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">Instagram &#8599;</a>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+return { home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+}
+}
+</script>

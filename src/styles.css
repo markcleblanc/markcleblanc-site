@@ -1,0 +1,7 @@
+body{margin:0}
+a{color:#ffffff;text-decoration:none}
+a:hover{color:#ff4fc3}
+body{margin:0}
+body{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none !important}}

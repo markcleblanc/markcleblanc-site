@@ -1,0 +1,152 @@
+<template>
+<div style="width: 1440px; height: 100%; position: relative; overflow: hidden; background: #0b0b0b; font-family: Manrope, system-ui, sans-serif; color: #ffffff">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); transform: {{tStage}}">
+
+<div style="position: absolute; left: -1440px; top: 0; width: 1440px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
+<dc-import name="WritingDesk" on-home="{{ goHome }}" hint-size="1440px,2540px"></dc-import>
+</div>
+
+<div style="position: absolute; left: 1440px; top: 0; width: 1440px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
+<dc-import name="PhotosDesk" on-home="{{ goHome }}" hint-size="1440px,6043px"></dc-import>
+</div>
+
+<div onMouseLeave="{{ showNone }}" style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; overflow: hidden">
+<img src="img/p01.jpg" alt="A snow-covered Himalayan peak lit by the sun, rising out of dark cloud" style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; object-fit: cover; object-position: 50% 50%">
+
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; pointer-events: none; transition: clip-path 0.5s ease-in-out, opacity 0.4s ease-in-out; clip-path: {{cA}}; opacity: {{oA}}">
+<img src="img/p02.jpg" alt="Mark LeBlanc standing by the sea in Norway, holding a camera" style="position: absolute; left: -128.6px; top: -215.5px; width: 1691.8px; height: 1353.4px; max-width: none; transform-origin: 848.6px 215.5px; transform: {{kA}}">
+</div>
+
+<a href="#" onFocus="{{ showW }}" style="pointer-events: none; position: absolute; top: 0; height: 100%; display: block; overflow: hidden; transition: left 0.4s ease-in-out, width 0.4s ease-in-out; left: {{wL}}; width: {{wW}}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; background: #050505; transition: opacity 0.4s ease-in-out; opacity: {{oWBlack}}"></div>
+<img src="img/p03.jpg" alt="Mark LeBlanc in a down jacket looking back over his shoulder, with the Matterhorn behind him" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; object-fit: cover; object-position: 66% 50%; transition: opacity 0.4s ease-in-out; opacity: {{oW}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.6) 45%, rgba(6,6,6,0) 100%)"></div>
+<div onClick="{{ goW }}" onMouseEnter="{{ showW }}" onMouseLeave="{{ showNone }}" style="pointer-events: auto; cursor: pointer; position: absolute; left: 24px; right: 24px; bottom: 16px; padding-bottom: 40px; border-top: 1px solid rgba(255,255,255,0.45); padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: opacity 0.3s ease-in-out; opacity: {{oWWord}}">writing</div>
+</a>
+
+<a href="#" onFocus="{{ showA }}" style="pointer-events: none; position: absolute; top: 0; height: 100%; display: block; overflow: hidden; transition: left 0.4s ease-in-out, width 0.4s ease-in-out; left: {{aL}}; width: {{aW}}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; background: #2b2b2b; transition: opacity 0.4s ease-in-out; opacity: {{oGrey}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 33%; display: flex; justify-content: center; transition: opacity 0.4s ease-in-out; opacity: {{oW}}"><svg aria-hidden="true" width="170" height="170" viewBox="0 0 120 120" fill="none" stroke="#dedede" stroke-linecap="round" stroke-linejoin="round"><defs><filter id="pencilPen" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"></feTurbulence><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="ga"></feColorMatrix><feComposite in="d" in2="ga" operator="in"></feComposite></filter></defs><g filter="url(#pencilPen)"><g stroke-width="1.9"><path d="M87 15 C92 19 99 25 104 31 C84 52 64 72 45 92 C39 87 32 80 27 75 C47 55 67 35 87 15"></path><path d="M27 75 C22 85 17 96 14 106 C24 102 35 98 45 92"></path><path d="M14 106 C20 99 27 92 33 86"></path><path d="M78 24 C84 29 90 35 95 41"></path><path d="M50 109 C60 102 69 113 79 105 C87 99 96 109 107 103"></path></g><g stroke-width="1.1" opacity="0.55" transform="translate(1.1 -0.8) rotate(0.6 60 60)"><path d="M87 15 C92 19 99 25 104 31 C84 52 64 72 45 92 C39 87 32 80 27 75 C47 55 67 35 87 15"></path><path d="M27 75 C22 85 17 96 14 106 C24 102 35 98 45 92"></path><path d="M14 106 C20 99 27 92 33 86"></path><path d="M78 24 C84 29 90 35 95 41"></path><path d="M50 109 C60 102 69 113 79 105 C87 99 96 109 107 103"></path></g></g></svg></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 33%; display: flex; justify-content: center; transition: opacity 0.4s ease-in-out; opacity: {{oP}}"><svg aria-hidden="true" width="170" height="170" viewBox="0 0 120 120" fill="none" stroke="#dedede" stroke-linecap="round" stroke-linejoin="round"><defs><filter id="pencilCam" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="w"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="16" result="g"></feTurbulence><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="ga"></feColorMatrix><feComposite in="d" in2="ga" operator="in"></feComposite></filter></defs><g filter="url(#pencilCam)"><g stroke-width="1.9"><path d="M16 42 C40 40 82 41 104 42 C106 58 105 78 104 92 C80 94 40 93 16 92 C14 76 15 58 16 42"></path><path d="M44 42 C45 37 47 33 50 30 C58 29 64 29 70 30 C73 34 75 38 76 42"></path><path d="M60 50 C72 50 79 58 79 67 C79 77 71 84 60 84 C49 84 41 77 41 67 C41 57 49 50 60 50"></path><path d="M60 59 C65 59 68 63 68 67 C68 72 64 75 60 75 C55 75 52 71 52 67 C52 62 56 59 60 59"></path><path d="M85 36 C89 35 93 35 97 36"></path><path d="M23 51 C26 50 30 50 33 51"></path></g><g stroke-width="1.1" opacity="0.55" transform="translate(1.1 -0.8) rotate(0.6 60 60)"><path d="M16 42 C40 40 82 41 104 42 C106 58 105 78 104 92 C80 94 40 93 16 92 C14 76 15 58 16 42"></path><path d="M44 42 C45 37 47 33 50 30 C58 29 64 29 70 30 C73 34 75 38 76 42"></path><path d="M60 50 C72 50 79 58 79 67 C79 77 71 84 60 84 C49 84 41 77 41 67 C41 57 49 50 60 50"></path><path d="M60 59 C65 59 68 63 68 67 C68 72 64 75 60 75 C55 75 52 71 52 67 C52 62 56 59 60 59"></path><path d="M85 36 C89 35 93 35 97 36"></path><path d="M23 51 C26 50 30 50 33 51"></path></g></g></svg></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.6) 45%, rgba(6,6,6,0) 100%)"></div>
+<div onClick="{{ goA }}" onMouseEnter="{{ showA }}" onMouseLeave="{{ showNone }}" style="pointer-events: auto; cursor: pointer; position: absolute; left: 24px; right: 24px; bottom: 16px; padding-bottom: 40px; border-top: 1px solid rgba(255,255,255,0.45); padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: opacity 0.3s ease-in-out">about</div>
+</a>
+
+<a href="#" onFocus="{{ showP }}" style="pointer-events: none; position: absolute; top: 0; height: 100%; display: block; overflow: hidden; transition: left 0.4s ease-in-out, width 0.4s ease-in-out; left: {{pL}}; width: {{pW}}">
+<div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 720px; height: 100%; background: #050505; transition: opacity 0.4s ease-in-out; opacity: {{oPBlack}}"></div>
+<div style="position: absolute; right: 0; top: 0; width: 720px; height: 100%; background: #002a42; transition: opacity 0.4s ease-in-out; opacity: {{oP}}">
+<img src="img/p04.jpg" alt="A humpback whale and her calf swimming just below the surface in clear blue water" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; object-fit: cover; object-position: 50% 50%; transition: opacity 0.8s ease-in-out; opacity: {{oP0}}">
+<img src="img/p05.jpg" alt="A leopard looking through green leaves" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; object-fit: cover; object-position: 50% 40%; transition: opacity 0.8s ease-in-out; opacity: {{oP1}}">
+<img src="img/p06.jpg" alt="An orca swimming just below the surface in dark blue water" style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; object-fit: cover; object-position: 60% 40%; transition: opacity 0.8s ease-in-out; opacity: {{oP2}}">
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.6) 45%, rgba(6,6,6,0) 100%)"></div>
+<div onClick="{{ goP }}" onMouseEnter="{{ showP }}" onMouseLeave="{{ showNone }}" style="pointer-events: auto; cursor: pointer; position: absolute; left: 24px; right: 24px; bottom: 16px; padding-bottom: 40px; border-top: 1px solid rgba(255,255,255,0.45); padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: opacity 0.3s ease-in-out; opacity: {{oPWord}}">photos</div>
+</a>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; pointer-events: none; background: #002a42; transition: clip-path 0.75s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; clip-path: {{cPF}}; opacity: {{oPF}}"><img src="img/p07.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; object-fit: cover; object-position: 50% 50%"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 190px; pointer-events: none; background: linear-gradient(180deg, rgba(6,6,6,0.55) 0%, rgba(6,6,6,0) 100%)"></div>
+<div style="position: absolute; left: 64px; top: 48px; display: flex; flex-direction: column; gap: 6px">
+<a href="#" style="font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase">Mark LeBlanc</a>
+<div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #cfcfcf">Writer &amp; photographer</div>
+</div>
+<a href="#" aria-label="Mark LeBlanc, home" style="position: absolute; left: 670px; top: 36px; display: block; height: 96px"><img src="img/p08.png" alt="" style="height: 96px; width: auto; display: block"></a>
+<div style="position: absolute; right: 64px; top: 62px; display: flex; gap: 36px; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">
+<a href="#">Newsletter</a>
+<a href="#">Instagram</a>
+<a href="#">Contact</a>
+</div>
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; overflow: hidden; background: #fefefe; transition: opacity 0.9s ease-in-out; opacity: {{oPen}}; pointer-events: {{pePen}}">
+<img src="img/p09.jpg" alt="Pencil-style portrait of Mark LeBlanc in a shell jacket, holding a camera" style="position: absolute; left: 0; top: 0; width: 1440px; height: 1080px; max-width: none; transform-origin: 720px 0px; transition: transform 1s cubic-bezier(0.65, 0, 0.2, 1); transform: {{tPen}}">
+<div style="position: absolute; left: 720px; top: 0; width: 720px; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 150px 96px 96px 24px; color: #111111; transition: opacity 0.8s ease-in-out, transform 1s cubic-bezier(0.65, 0, 0.2, 1); opacity: {{oBio}}; transform: {{tBio}}">
+<h1 style="margin: 0 0 44px; width: 300px; border-top: 1px solid rgba(0,0,0,0.55); padding-top: 22px; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">about</h1>
+<div style="font-family: 'Shadows Into Light', 'Comic Sans MS', cursive; letter-spacing: 0.01em; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">I&#39;m a writer and photographer originally from south Louisiana, now living in Salt Lake City, Utah. I&#39;m also an engineer, though as I get older, I find myself wanting to spend a little less of my life being an engineer and a little more of it being an artist.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">I&#39;ve spent much of my adult life climbing, skiing, running and exploring the mountains with a camera. For about eight years, I worked professionally as an outdoor photographer, shooting for brands including Arc&#39;teryx and La Sportiva. My photography has appeared in Mountain Bike Action Magazine, and I&#39;ve written articles for Voilé Skis and Rhone Apparel.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">Eventually, I stepped away from professional photography because the camera had started to rob me of some of the joy that led me to pick it up in the first place. Wildlife photography changed that for me.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">I&#39;ve swum with orcas in Norway and humpback whales in French Polynesia, and in 2026 I finally made it to Kenya&#39;s Maasai Mara, somewhere I&#39;d dreamed of going since I was a little kid watching Animal Planet. I spent eight hours with a single cheetah one day in Kenya, and most of those hours weren&#39;t spent taking photos. I just enjoyed watching him go about his life. I came home with somewhere around 12,000 photographs and 50 pages of journal entries. Apparently, I had quite a bit to say about the experience.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">Much of my writing explores our relationship with the natural world and the more complicated parts of being human. I&#39;m interested in ambition, solitude, connection and the things we learn about ourselves through the experiences we pursue. Sometimes I write about climbing mountains in the Himalaya. Sometimes I write about how little I&#39;ve figured out about life at sea level.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">I publish personal essays through A Lot to Learn and am currently working on my first book, a memoir titled While My Lungs Have Air.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.42; color: #1c1c1c">I&#39;d love to spend more of my life telling stories, particularly those involving wildlife, conservation and our relationship with wild places. If you have a story or a project you think I&#39;d enjoy being part of, I&#39;d love to hear from you.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 36px; padding-top: 48px">
+<a href="mailto:connect@markcleblanc.com" style="color: #111111; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">connect@markcleblanc.com</a>
+<a href="https://markcleblanc.substack.com/" style="color: #111111; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">Newsletter &#8599;</a>
+<a href="#" style="color: #111111; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #111111">Instagram &#8599;</a>
+</div>
+</div>
+<div style="position: absolute; left: 64px; right: 64px; top: 48px; display: flex; justify-content: space-between; align-items: flex-start; transition: opacity 0.6s ease-in-out; opacity: {{oBio}}">
+<a href="#" onClick="{{ goHome }}" style="color: #111111; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0">&larr; Home</a>
+<div style="display: flex; flex-direction: column; gap: 6px; text-align: right; color: #111111"><div style="font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase">Mark LeBlanc</div><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #555555">Writer &amp; photographer</div></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+state = { active: '', slide: 0, view: '', pfull: false, ab: 0 };
+startTimer() {
+clearInterval(this.timer);
+this.timer = setInterval(() => {
+const s = (this.state && this.state.slide) || 0;
+this.setState({ slide: (s + 1) % 3 });
+}, 2800);
+}
+componentDidMount() { this.startTimer(); }
+applyRoute(p) {
+clearTimeout(this.pt); clearTimeout(this.a1); clearTimeout(this.a2);
+if (p.indexOf('/writing') === 0) this.setState({ view: 'w', active: '', pfull: false, ab: 0 });
+else if (p.indexOf('/photos') === 0) this.setState({ view: 'p', active: 'p', pfull: true, ab: 0 });
+else if (p.indexOf('/about') === 0) this.setState({ view: '', active: 'a', pfull: false, ab: 3 });
+else this.setState({ view: '', active: '', pfull: false, ab: 0 });
+}
+componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.pt); clearTimeout(this.a1); clearTimeout(this.a2); }
+renderVals() {
+const st = this.state || {};
+const a = st.active || '';
+const s = st.slide || 0;
+const v = st.view || '';
+const ab = st.ab || 0;
+const pf = !!st.pfull || ab > 0;
+const H = (window.__vp && window.__vp.H) || 900;
+const k = Math.max(1, H / 1080);
+const route = (p) => { if (window.__route) window.__route(p); };
+const L = a === 'w' ? [720, 480, 240] : a === 'p' ? [240, 480, 720] : a === 'a' ? [360, 720, 360] : [480, 480, 480];
+const go = (view) => (e) => { if (e && e.preventDefault) e.preventDefault(); route(view === 'w' ? '/writing' : '/'); this.setState({ view: view, active: '' }); };
+return {
+tStage: v === 'w' ? 'translateX(1440px)' : v === 'p' ? 'translateX(-1440px)' : 'translateX(0px)',
+wL: '0px', wW: L[0] + 'px', aL: L[0] + 'px', aW: L[1] + 'px', pL: (L[0] + L[1]) + 'px', pW: L[2] + 'px',
+cA: (a === 'a' || ab > 0) ? 'inset(0px 0px 0px 0px)' : 'inset(0px 480px 0px 480px)',
+oA: (a === 'a' || ab > 0) ? 1 : 0,
+oPen: ab >= 2 ? 1 : 0,
+pePen: ab >= 2 ? 'auto' : 'none',
+kA: 'scale(' + k + ')',
+tPen: (ab >= 3 ? 'translateX(-360px)' : 'translateX(0px)') + ' scale(' + k + ')',
+oBio: ab >= 3 ? 1 : 0,
+tBio: ab >= 3 ? 'translateX(0px)' : 'translateX(90px)',
+oW: a === 'w' ? 1 : 0,
+oP: a === 'p' ? 1 : 0,
+oGrey: (a === 'w' || a === 'p') ? 1 : 0,
+oWBlack: a === 'p' ? 1 : 0,
+oPBlack: a === 'w' ? 1 : 0,
+oWWord: a === 'p' ? 0 : a === 'a' ? 0.6 : 1,
+oPWord: a === 'w' ? 0 : a === 'a' ? 0.6 : 1,
+cPF: st.pfull ? 'inset(0px 0px 0px 0px)' : 'inset(0px 0px 0px 720px)',
+oPF: st.pfull ? 1 : 0,
+oP0: s === 0 ? 1 : 0,
+oP1: s === 1 ? 1 : 0,
+oP2: s === 2 ? 1 : 0,
+showW: () => { if (!pf) this.setState({ active: 'w' }); },
+showA: () => { if (!pf) this.setState({ active: 'a' }); },
+showP: () => { if (a !== 'p' && !pf) { this.startTimer(); this.setState({ active: 'p', slide: 0 }); } },
+showNone: () => { if (!pf) this.setState({ active: '' }); },
+goW: go('w'),
+goP: (e) => { if (e && e.preventDefault) e.preventDefault(); if (pf) return; clearInterval(this.timer); this.setState({ active: 'p', slide: 0, pfull: true }); clearTimeout(this.pt); route('/photos'); this.pt = setTimeout(() => this.setState({ view: 'p' }), 1250); },
+goA: (e) => { if (e && e.preventDefault) e.preventDefault(); if (pf) return; route('/about'); this.setState({ active: 'a', ab: 1 }); clearTimeout(this.a1); clearTimeout(this.a2); this.a1 = setTimeout(() => this.setState({ ab: 2 }), 650); this.a2 = setTimeout(() => this.setState({ ab: 3 }), 1900); },
+goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.pt); clearTimeout(this.a1); clearTimeout(this.a2); route('/'); this.setState({ view: '', active: '', pfull: false, ab: 0 }); }
+};
+}
+}
+</script>

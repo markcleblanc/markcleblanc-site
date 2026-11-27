@@ -1,0 +1,93 @@
+<template>
+<div style="width: 390px; height: 100%; position: relative; overflow: hidden; background: #0b0b0b; font-family: Manrope, system-ui, sans-serif; color: #ffffff">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; transition: transform 0.8s cubic-bezier(0.65, 0, 0.2, 1); transform: {{tStage}}">
+<div style="position: absolute; left: -390px; top: 0; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
+<dc-import name="WritingPhone" on-home="{{ goHome }}" hint-size="390px,2060px"></dc-import>
+</div>
+<div style="position: absolute; left: 390px; top: 0; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
+<dc-import name="PhotosPhone" on-home="{{ goHome }}" hint-size="390px,13029px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 100%; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #fefefe">
+<dc-import name="AboutPhone" on-home="{{ goHome }}" hint-size="390px,2560px"></dc-import>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; overflow: hidden">
+<img src="img/p01.jpg" alt="A snow-covered Himalayan peak lit by the sun, rising out of dark cloud" style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; object-fit: cover; transition: opacity 0.6s ease-in-out; object-position: 54% 50%">
+<img src="img/p03.jpg" alt="Mark LeBlanc in a down jacket looking back over his shoulder, with the Matterhorn behind him" style="position: absolute; left: 0; top: -120px; width: 390px; height: calc(100% + 240px); object-fit: cover; transition: opacity 0.7s ease-in-out, transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); object-position: 63% 50%; opacity: {{oW}}; transform: {{tWImg}}">
+<img src="img/p02.jpg" alt="Mark LeBlanc standing by the sea in Norway, holding a camera" style="position: absolute; max-width: none; left: {{nL}}; top: {{nT}}; width: {{nW}}; height: {{nH}}; transition: opacity 0.6s ease-in-out; opacity: {{oA}}">
+<img src="img/p10.jpg" alt="A humpback whale and her calf hanging vertically in deep blue water" style="position: absolute; left: 0; top: 0px; width: 390px; height: calc(100% + 120px); object-fit: cover; transition: opacity 0.7s ease-in-out, transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); object-position: 50% 50%; opacity: {{oP}}; transform: {{tPImg}}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; background: rgba(6,6,6,0.28); transition: opacity 0.6s ease-in-out; opacity: {{oDim}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; overflow: hidden; background: #fefefe; pointer-events: none; transition: opacity 0.9s ease-in-out; opacity: {{oPen}}"><img src="img/p09.jpg" alt="" style="position: absolute; top: 0; max-width: none; left: {{pL}}; width: {{pW}}; height: {{pH}}"></div>
+
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 104px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box">
+<a href="#" style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 16px 0; width: 110px">Contact</a>
+<a href="#" aria-label="Mark LeBlanc, home" style="display: block; height: 68px"><img src="img/p08.png" alt="" style="height: 68px; width: auto; display: block"></a>
+<a href="#" style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 16px 0; width: 110px; text-align: right">Menu</a>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line0}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line1}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line2}}"></div>
+
+<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); top: {{word0}}; transform: {{tW}}">writing</a>
+<a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); top: {{word1}}; transform: {{tA}}">about</a>
+<a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); top: {{word2}}; transform: {{tP}}">photos</a>
+</div>
+
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+state = { sel: '', phase: 'idle', pen: false };
+componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tp); }
+applyRoute(p) {
+clearTimeout(this.t); clearTimeout(this.tp);
+if (p.indexOf('/writing') === 0) this.setState({ sel: 'w', phase: 'page', pen: false });
+else if (p.indexOf('/photos') === 0) this.setState({ sel: 'p', phase: 'page', pen: false });
+else if (p.indexOf('/about') === 0) this.setState({ sel: 'a', phase: 'page', pen: true });
+else this.setState({ sel: '', phase: 'idle', pen: false });
+}
+renderVals() {
+const st = this.state || {};
+const sel = st.sel || '';
+const page = st.phase === 'page';
+const H = (window.__vp && window.__vp.H) || 844;
+const sec = (H - 104) / 3;
+const w0 = 104 + (sec - 90) / 2, w1 = w0 + sec, w2 = w0 + 2 * sec;
+const kp = H / 844, sp = 0.7769 * kp, sn = sp / 1.1757, pL = (390 - 1448 * sp) / 2;
+const px = (n) => n.toFixed(1) + 'px';
+const route = (p) => { if (window.__route) window.__route(p); };
+const tap = (k) => (e) => {
+if (e && e.preventDefault) e.preventDefault();
+if (sel) return;
+route(k === 'w' ? '/writing' : k === 'p' ? '/photos' : '/about');
+this.setState({ sel: k, phase: 'focus' });
+clearTimeout(this.t);
+clearTimeout(this.tp);
+if (k === 'a') { this.tp = setTimeout(() => this.setState({ pen: true }), 750); }
+this.t = setTimeout(() => this.setState({ phase: 'page' }), k === 'a' ? 2000 : 1300);
+};
+return {
+tStage: !page ? 'translate(0px, 0px)' : sel === 'w' ? 'translate(390px, 0px)' : sel === 'p' ? 'translate(-390px, 0px)' : 'translate(0px, -' + H + 'px)',
+oW: sel === 'w' ? 1 : 0,
+oA: sel === 'a' ? 1 : 0,
+oP: sel === 'p' ? 1 : 0,
+oLine: sel ? 0 : 1,
+oPen: st.pen ? 1 : 0,
+oDim: st.pen ? 0 : 1,
+tW: sel === 'w' ? 'translateY(' + sec + 'px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
+tA: sel === 'w' ? 'translateY(' + (H - w1 + 40) + 'px)' : sel === 'p' ? 'translateY(-' + (w1 + 130) + 'px)' : 'translateY(0px)',
+tP: sel === 'p' ? 'translateY(-' + sec + 'px)' : (sel === 'w' || sel === 'a') ? 'translateY(' + (H - w2 + 40) + 'px)' : 'translateY(0px)',
+line0: '104px', line1: px(104 + sec), line2: px(104 + 2 * sec),
+word0: px(w0), word1: px(w1), word2: px(w2),
+pL: px(pL), pW: px(1448 * sp), pH: px(1086 * sp),
+nL: px(pL - sn * 152), nT: px(-sn * 254.8), nW: px(2000 * sn), nH: px(1600 * sn),
+tWImg: sel === 'w' ? 'translateY(120px)' : 'translateY(0px)',
+tPImg: sel === 'p' ? 'translateY(-120px)' : 'translateY(0px)',
+tapW: tap('w'), tapA: tap('a'), tapP: tap('p'),
+goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.t); clearTimeout(this.tp); route('/'); this.setState({ sel: '', phase: 'idle', pen: false }); }
+};
+}
+}
+</script>

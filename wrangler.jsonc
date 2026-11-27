@@ -2,6 +2,8 @@
   "name": "markcleblanc-site",
   "compatibility_date": "2026-11-27",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    // /writing, /photos and /about are all served by index.html
+    "not_found_handling": "single-page-application"
   }
 }

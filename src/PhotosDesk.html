@@ -1,0 +1,163 @@
+<template>
+<div style="width: 1440px; box-sizing: border-box; background: #0e0e0e; color: #ffffff; font-family: Manrope, system-ui, sans-serif; padding-bottom: 96px">
+<div onMouseLeave="{{ hov_none }}" style="position: relative; height: 600px; display: flex; overflow: hidden">
+<a href="#" onClick="{{ pick_o }}" onMouseEnter="{{ hov_o }}" onFocus="{{ hov_o }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_o}}">
+<img src="img/p07.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 50%">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_o}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_o}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_o}}">ocean</div>
+</a>
+<a href="#" onClick="{{ pick_w }}" onMouseEnter="{{ hov_w }}" onFocus="{{ hov_w }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_w}}">
+<img src="img/p11.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 28%">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_w}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_w}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_w}}">wildlife</div>
+</a>
+<a href="#" onClick="{{ pick_m }}" onMouseEnter="{{ hov_m }}" onFocus="{{ hov_m }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_m}}">
+<img src="img/p12.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 38%">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_m}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_m}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_m}}">mountains</div>
+</a>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_o}}; opacity: {{fo_o}}"><img src="img/p07.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 50%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">ocean</div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_w}}; opacity: {{fo_w}}"><img src="img/p13.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 42%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">wildlife</div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_m}}; opacity: {{fo_m}}"><img src="img/p12.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 46%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">mountains</div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 170px; pointer-events: none; background: linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,0) 100%)"></div>
+<div style="position: absolute; left: 64px; right: 64px; top: 24px; height: 108px; display: flex; justify-content: space-between; align-items: center; pointer-events: none">
+<div style="width: 320px"><a href="#" onClick="{{ home }}" style="pointer-events: auto; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0">&larr; Home</a></div>
+<img src="img/p08.png" alt="" style="height: 84px; width: auto; display: block">
+<div style="display: flex; flex-direction: column; gap: 6px; width: 320px; text-align: right"><div style="font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase">Mark LeBlanc</div><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #cfcfcf">Writer &amp; photographer</div></div>
+</div>
+</div>
+<div style="overflow: hidden; transition: height 0.9s cubic-bezier(0.65, 0, 0.2, 1); height: {{gh}}"><div style="display: flex; align-items: flex-start; width: 4320px; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); transform: {{gx}}">
+<div style="flex: none; width: 1440px; box-sizing: border-box; padding: 0 32px"><div style="height: 440px; display: flex; align-items: center; justify-content: center"><div style="max-width: 900px; display: flex; flex-direction: column; gap: 20px; text-align: center; font-family: 'Shadows Into Light', 'Comic Sans MS', cursive; font-size: 26px; line-height: 1.36; letter-spacing: 0.01em; color: #ececec"><p style="margin: 0">The ocean helped me fall in love with photography again. It was also a place of healing for me during a particularly difficult time in my life. In the mountains I&#39;m used to being able to make things happen, but freediving and underwater photography forced me to develop a different relationship with light, with nature and with myself. I had to learn to be passive. I had to learn to let go. The journey has been nothing short of extraordinary.</p><p style="margin: 0">&ldquo;Every day something beautiful happens on the sea. You only have to be there.&rdquo;</p></div></div><div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p07.jpg" alt="A humpback whale and her calf swimming just below the surface" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p14.jpg" alt="Aerial view of a boat anchored where a turquoise sandbar meets deep blue water" width="1600" height="1199" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1199; background: #1a1a1a">
+<img src="img/p15.jpg" alt="An orca swimming just below the surface in dark blue water" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p16.jpg" alt="A single eagle ray gliding over white sand" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p17.jpg" alt="Aerial view of a catamaran in a lagoon beside a green island" width="1600" height="1200" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1200; background: #1a1a1a">
+<img src="img/p18.jpg" alt="A freediver silhouetted in light rays below a cave opening" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+<img src="img/p19.jpg" alt="Two orcas swimming side by side beneath the surface" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p20.jpg" alt="A group of eagle rays gliding over white sand" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p21.jpg" alt="Two blacktip reef sharks under a pink-lit surface" width="1152" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1152 / 1600; background: #1a1a1a">
+<img src="img/p22.jpg" alt="A freediver swimming alongside a humpback whale and calf" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p23.jpg" alt="A blacktip reef shark breaking the surface at sunset" width="1600" height="1280" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1280; background: #1a1a1a">
+<img src="img/p24.jpg" alt="An orca underwater with snowy mountains above the waterline" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p25.jpg" alt="A freediver on the sand with a stingray resting against her" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p26.jpg" alt="A freediver facing a humpback whale underwater" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p27.jpg" alt="A sea turtle swimming over a reef" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p28.jpg" alt="A freediver descending through beams of light" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+<img src="img/p29.jpg" alt="A freediver kneeling on white sand as a stingray glides up to her hands" width="1600" height="1066" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1066; background: #1a1a1a">
+<img src="img/p30.jpg" alt="Orca fins breaking the surface in front of snow-covered mountains" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p31.jpg" alt="A humpback whale and calf hanging vertically in deep blue water" width="1200" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1200 / 1600; background: #1a1a1a">
+<img src="img/p32.jpg" alt="A humpback whale rolling on its back near the surface" width="1600" height="1200" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1200; background: #1a1a1a">
+<img src="img/p33.jpg" alt="Close view of a humpback whale just under the surface" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+</div>
+</div></div>
+<div style="flex: none; width: 1440px; box-sizing: border-box; padding: 0 32px"><div style="height: 350px; display: flex; align-items: center; justify-content: center"><div style="max-width: 900px; display: flex; flex-direction: column; gap: 20px; text-align: center; font-family: 'Shadows Into Light', 'Comic Sans MS', cursive; font-size: 26px; line-height: 1.36; letter-spacing: 0.01em; color: #ececec"><p style="margin: 0">As a young photographer, I never thought I&#39;d have the patience for wildlife photography. I like to move. I&#39;d even get frustrated with my camera for slowing me down in the mountains. But around animals I&#39;ve come to love it for that very reason. When I slow down, I see more. I feel more. I can spend eight hours waiting for a photograph that never comes and still be grateful that my camera gave me a reason to spend eight hours getting to know an animal.</p></div></div><div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p11.jpg" alt="A dark-maned lion walking straight toward the camera" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p34.jpg" alt="A lion cub in tall grass" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p35.jpg" alt="A leopard stepping over a log, looking into the camera" width="1066" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1066 / 1600; background: #1a1a1a">
+<img src="img/p36.jpg" alt="A young cheetah sitting behind a fallen log" width="1200" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1200 / 1600; background: #1a1a1a">
+<img src="img/p37.jpg" alt="A lone elephant, small on a wide plain" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p38.jpg" alt="A leopard walking across open grassland" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p39.jpg" alt="A giraffe leaning down to touch her calf" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p13.jpg" alt="A male lion resting in backlit grass" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p40.jpg" alt="A leopard in a patch of light beneath bare branches" width="1066" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1066 / 1600; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p41.jpg" alt="A cheetah resting in grass in warm evening light" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p42.jpg" alt="An elephant walking past acacia trees" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+<img src="img/p43.jpg" alt="A cheetah stretching in the grass" width="1394" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1394 / 1600; background: #1a1a1a">
+<img src="img/p44.jpg" alt="A lion walking through golden grass" width="1600" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1600; background: #1a1a1a">
+<img src="img/p45.jpg" alt="A little bee-eater perched on a branch" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p46.jpg" alt="A cheetah in warm backlight, looking over its shoulder" width="1066" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1066 / 1600; background: #1a1a1a">
+<img src="img/p47.jpg" alt="A lion cub scratching a tree trunk" width="1068" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1068 / 1600; background: #1a1a1a">
+<img src="img/p48.jpg" alt="A cheetah lying on a rise in golden light" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p49.jpg" alt="A leopard looking through green leaves" width="1600" height="1068" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1068; background: #1a1a1a">
+<img src="img/p50.jpg" alt="Giraffes silhouetted against the setting sun" width="1600" height="1080" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1080; background: #1a1a1a">
+<img src="img/p51.jpg" alt="A lilac-breasted roller in flight, seen from below" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+<img src="img/p52.jpg" alt="A male impala facing the camera" width="1066" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1066 / 1600; background: #1a1a1a">
+<img src="img/p53.jpg" alt="Two leopards nuzzling" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p54.jpg" alt="A lion lying on the horizon under a low sun" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p55.jpg" alt="A cheetah yawning as it walks" width="1600" height="1280" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1280; background: #1a1a1a">
+<img src="img/p56.jpg" alt="A leopard draped over a tree branch" width="1067" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1067 / 1600; background: #1a1a1a">
+<img src="img/p57.jpg" alt="A cheetah rolling on its back" width="1600" height="1445" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1445; background: #1a1a1a">
+</div>
+</div></div>
+<div style="flex: none; width: 1440px; box-sizing: border-box; padding: 0 32px"><div style="height: 260px; display: flex; align-items: center; justify-content: center"><div style="max-width: 900px; display: flex; flex-direction: column; gap: 20px; text-align: center; font-family: 'Shadows Into Light', 'Comic Sans MS', cursive; font-size: 26px; line-height: 1.36; letter-spacing: 0.01em; color: #ececec"><p style="margin: 0">The mountains are where I fell in love with photography, and where I&#39;ve spent much of my adult life. As much as I love photographing beautiful mountains, some of the photos that mean the most to me are of the people I&#39;ve been fortunate enough to share them with.</p></div></div><div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p12.jpg" alt="A climber balanced on a rock spire above glaciers" width="1600" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1600; background: #1a1a1a">
+<img src="img/p58.jpg" alt="Two hikers resting on a green ridge with cloud wrapped around the peaks behind" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p59.jpg" alt="Black and white view of ski tracks down a steep snow face under storm clouds" width="1086" height="724" style="display: block; width: 100%; height: auto; aspect-ratio: 1086 / 724; background: #1a1a1a">
+<img src="img/p60.jpg" alt="A hiker looking down at a glacier between dark rock spires" width="1086" height="724" style="display: block; width: 100%; height: auto; aspect-ratio: 1086 / 724; background: #1a1a1a">
+<img src="img/p61.jpg" alt="An ice climber on a frozen wall in a snow-covered gorge" width="886" height="886" style="display: block; width: 100%; height: auto; aspect-ratio: 886 / 886; background: #1a1a1a">
+<img src="img/p62.jpg" alt="A skier turning down a steep powder slope" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p63.jpg" alt="A climber silhouetted beneath a sunlit peak" width="1600" height="1201" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1201; background: #1a1a1a">
+<img src="img/p64.jpg" alt="A climber silhouetted on a rope at dusk above city lights" width="1182" height="665" style="display: block; width: 100%; height: auto; aspect-ratio: 1182 / 665; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p65.jpg" alt="Mountains reflected in a still alpine lake" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p66.jpg" alt="A snow-covered Himalayan peak lit by the sun, rising out of dark cloud" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p67.jpg" alt="A runner crossing a boulder ridge beside a long cliff at sunset" width="1600" height="900" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 900; background: #1a1a1a">
+<img src="img/p68.jpg" alt="A climber on a snow ridge at sunrise" width="1600" height="1200" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1200; background: #1a1a1a">
+<img src="img/p69.jpg" alt="A jagged range in alpenglow above the clouds" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p70.jpg" alt="A runner on a boulder below a glacier-covered massif" width="1200" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1200 / 1600; background: #1a1a1a">
+<img src="img/p71.jpg" alt="A paraglider silhouetted against the sun above a valley" width="1086" height="724" style="display: block; width: 100%; height: auto; aspect-ratio: 1086 / 724; background: #1a1a1a">
+<img src="img/p72.jpg" alt="Two ski tourers climbing a snowy ridge" width="1280" height="1600" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1600; background: #1a1a1a">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="img/p73.jpg" alt="A bearded climber with an ice axe on a snowy ridge above a wide valley" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p74.jpg" alt="Desert towers catching the last light above a canyon" width="1254" height="627" style="display: block; width: 100%; height: auto; aspect-ratio: 1254 / 627; background: #1a1a1a">
+<img src="img/p75.jpg" alt="Ama Dablam at blue hour" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+<img src="img/p76.jpg" alt="A mountain hut on a rocky spur as the sun rises over the peaks" width="1182" height="665" style="display: block; width: 100%; height: auto; aspect-ratio: 1182 / 665; background: #1a1a1a">
+<img src="img/p77.jpg" alt="Two climbers silhouetted on a ridge under a purple and gold sky" width="1086" height="724" style="display: block; width: 100%; height: auto; aspect-ratio: 1086 / 724; background: #1a1a1a">
+<img src="img/p78.jpg" alt="Two hikers looking across a turquoise lake to glaciated peaks" width="1024" height="768" style="display: block; width: 100%; height: auto; aspect-ratio: 1024 / 768; background: #1a1a1a">
+<img src="img/p79.jpg" alt="Three climbers celebrating on top of a desert tower at sunrise" width="1182" height="665" style="display: block; width: 100%; height: auto; aspect-ratio: 1182 / 665; background: #1a1a1a">
+<img src="img/p80.jpg" alt="A lone figure on a rock ridge high above hazy lakes" width="1182" height="665" style="display: block; width: 100%; height: auto; aspect-ratio: 1182 / 665; background: #1a1a1a">
+<img src="img/p81.jpg" alt="A climber scrambling up a slab with a rock spire and lakes behind" width="1086" height="724" style="display: block; width: 100%; height: auto; aspect-ratio: 1086 / 724; background: #1a1a1a">
+<img src="img/p82.jpg" alt="A photographer silhouetted under the Milky Way" width="1600" height="1067" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; background: #1a1a1a">
+</div>
+</div></div>
+</div></div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+state = { col: 'o', hov: '', full: '' };
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+renderVals() {
+const EXPAND = true;
+const GH = {"W": 1440, "o": 3226, "w": 5333, "m": 3314};
+const c = (this.state && this.state.col) || 'o';
+const hv = (this.state && this.state.hov) || '';
+const fu = (this.state && this.state.full) || '';
+const wide = fu || hv || c;
+const idx = { o: 0, w: 1, m: 2 };
+const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (fu || k === c) return; if (!EXPAND) { this.setState({ col: k }); return; } this.setState({ full: k, hov: k }); clearTimeout(this.t1); clearTimeout(this.t2); this.t1 = setTimeout(() => this.setState({ col: k }), 600); this.t2 = setTimeout(() => this.setState({ full: '' }), 1250); };
+const v = { gh: GH[c] + 'px', gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => this.setState({ hov: '' }), home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+['o', 'w', 'm'].forEach((k) => {
+v['pick_' + k] = pick(k);
+v['show_' + k] = c === k ? 'block' : 'none';
+v['dim_' + k] = c === k ? 0 : hv === k ? 0.4 : 1;
+v['hov_' + k] = () => { if (hv !== k) this.setState({ hov: k }); };
+v['w_' + k] = wide === k ? '640px' : '400px';
+const left = idx[k] === 0 ? 0 : (idx[wide] < idx[k] ? 640 + (idx[k] - 1) * 400 : idx[k] * 400);
+const width = wide === k ? 640 : 400;
+v['fc_' + k] = fu === k ? 'inset(0px 0px 0px 0px)' : 'inset(0px ' + (1440 - left - width) + 'px 0px ' + left + 'px)';
+v['fo_' + k] = fu === k ? 1 : 0;
+v['ink_' + k] = c === k ? '#ffffff' : '#9a9a9a';
+v['rule_' + k] = c === k ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.25)';
+});
+return v;
+}
+}
+</script>
