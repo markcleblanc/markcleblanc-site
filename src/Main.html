@@ -123,11 +123,11 @@ const el = e && e.target; if (!el || !el.getAttribute || !el.getAttribute('data-
 if (this.bq) return;
 this.bq = requestAnimationFrame(() => {
 this.bq = 0;
-const ps = el.querySelectorAll('p'); if (ps.length < 7) return;
+const ps = el.querySelectorAll('p'); if (ps.length < 8) return;
 const line = window.innerHeight * 0.42;
 const top = (i) => ps[i].getBoundingClientRect().top;
 const mid = (i) => { const r = ps[i].getBoundingClientRect(); return r.top + r.height / 2; };
-const marks = [top(1), top(2), mid(2), top(3), top(4), top(5), mid(6)];
+const marks = [top(1), top(2), top(3), top(4), top(5), top(6), mid(7)];
 let n = 0; if (el.scrollTop > 30) { for (let i = 0; i < marks.length; i++) { if (marks[i] <= line) n = i + 1; } }
 if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4 && n < 7 && marks[6] <= window.innerHeight) n = 7;
 if (n !== ((this.state && this.state.abi) || 0)) this.setState({ abi: n });
