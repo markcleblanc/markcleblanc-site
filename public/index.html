@@ -16,7 +16,10 @@ html,body{margin:0;height:100%;background:#0b0b0b;overflow:hidden}
 img{max-width:none}
 @font-face{font-family:'Mark Hand';src:url('fonts/MarkHand.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 body{margin:0}
-a{color:#ffffff;text-decoration:none}
+html{-webkit-tap-highlight-color:transparent}
+a{color:#ffffff;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+@keyframes tapflash{0%{color:#ff4fc3}35%{color:#ff4fc3}}
+a.tapflash{animation:tapflash .65s ease-out}
 @media (hover: hover){a:hover{color:#ff4fc3}}
 body{margin:0}
 body{margin:0}
@@ -139,6 +142,8 @@ body{margin:0}
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#"]'); if (a) e.preventDefault();
+    var l = e.target.closest && e.target.closest('a');
+    if (l) { l.classList.remove('tapflash'); void l.offsetWidth; l.classList.add('tapflash'); setTimeout(function () { l.classList.remove('tapflash'); }, 700); }
   });
   fit();
 })();

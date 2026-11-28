@@ -108,6 +108,8 @@
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#"]'); if (a) e.preventDefault();
+    var l = e.target.closest && e.target.closest('a');
+    if (l) { l.classList.remove('tapflash'); void l.offsetWidth; l.classList.add('tapflash'); setTimeout(function () { l.classList.remove('tapflash'); }, 700); }
   });
   fit();
 })();

@@ -1,6 +1,9 @@
 @font-face{font-family:'Mark Hand';src:url('fonts/MarkHand.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 body{margin:0}
-a{color:#ffffff;text-decoration:none}
+html{-webkit-tap-highlight-color:transparent}
+a{color:#ffffff;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+@keyframes tapflash{0%{color:#ff4fc3}35%{color:#ff4fc3}}
+a.tapflash{animation:tapflash .65s ease-out}
 @media (hover: hover){a:hover{color:#ff4fc3}}
 body{margin:0}
 body{margin:0}
