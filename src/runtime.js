@@ -112,4 +112,15 @@
     if (l) { l.classList.remove('tapflash'); void l.offsetWidth; l.classList.add('tapflash'); setTimeout(function () { l.classList.remove('tapflash'); }, 700); }
   });
   fit();
+  function rule() {
+    var s = (window.__vp && window.__vp.s) || 1, vh = window.innerHeight, H = vh / s;
+    [].forEach.call(document.querySelectorAll('[data-rule]'), function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80 || !r.width) return;
+      var o = -r.top / s, f = function (k) { return (o + k * H).toFixed(1) + 'px'; };
+      var g = 'linear-gradient(to bottom, rgba(0,0,0,0) ' + f(0.08) + ', rgba(0,0,0,1) ' + f(0.32) + ', rgba(0,0,0,1) ' + f(0.64) + ', rgba(0,0,0,0) ' + f(0.9) + ')';
+      if (el.__g !== g) { el.__g = g; el.style.webkitMaskImage = g; el.style.maskImage = g; }
+    });
+  }
+  var rq = 0; function ruleSoon() { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; rule(); }); }
+  document.addEventListener('scroll', ruleSoon, true); window.addEventListener('resize', ruleSoon); setInterval(rule, 350); rule();
 })();
