@@ -1,6 +1,6 @@
-# markcleblanc.com
+# mark-leblanc.com
 
-Source for markcleblanc.com, the personal site of Mark LeBlanc (writer and photographer).
+Source for mark-leblanc.com (and later markcleblanc.com), the personal site of Mark LeBlanc (writer and photographer).
 
 - `src/` is what gets edited: one file per page (`Main` and `Phone` are the desktop and phone front doors), plus `styles.css`, `runtime.js` and `shell.html`.
 - `public/` is what gets served: `index.html` (generated) and web-sized images in `img/`.
