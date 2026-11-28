@@ -1,27 +1,24 @@
 <template>
 <div style="width: 1440px; box-sizing: border-box; background: #0e0e0e; color: #ffffff; font-family: Manrope, system-ui, sans-serif; padding-bottom: 96px">
 <div onMouseLeave="{{ hov_none }}" style="position: relative; height: 600px; display: flex; overflow: hidden">
-<a href="#" onClick="{{ pick_o }}" onMouseEnter="{{ hov_o }}" onFocus="{{ hov_o }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_o}}">
+<a href="#" onClick="{{ pick_o }}" onMouseEnter="{{ hov_o }}" onFocus="{{ hov_o }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_o}}">
 <img src="img/p83.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 50%">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_o}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_o}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
-<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_o}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_o}}">ocean</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_o}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.6s ease-in-out, border-color 0.6s ease-in-out; color: {{ink_o}}">ocean</div>
 </a>
-<a href="#" onClick="{{ pick_m }}" onMouseEnter="{{ hov_m }}" onFocus="{{ hov_m }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_m}}">
+<a href="#" onClick="{{ pick_m }}" onMouseEnter="{{ hov_m }}" onFocus="{{ hov_m }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_m}}">
 <img src="img/p12.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 38%">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_m}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_m}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
-<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_m}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_m}}">mountains</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_m}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.6s ease-in-out, border-color 0.6s ease-in-out; color: {{ink_m}}">mountains</div>
 </a>
-<a href="#" onClick="{{ pick_w }}" onMouseEnter="{{ hov_w }}" onFocus="{{ hov_w }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.45s ease-in-out; width: {{w_w}}">
+<a href="#" onClick="{{ pick_w }}" onMouseEnter="{{ hov_w }}" onFocus="{{ hov_w }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_w}}">
 <img src="img/p11.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 28%">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.4s ease-in-out; opacity: {{dim_w}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_w}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
-<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_w}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.3s ease-in-out; color: {{ink_w}}">wildlife</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_w}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.6s ease-in-out, border-color 0.6s ease-in-out; color: {{ink_w}}">wildlife</div>
 </a>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_o}}; opacity: {{fo_o}}"><img src="img/p83.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 58%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">ocean</div></div>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_w}}; opacity: {{fo_w}}"><img src="img/p13.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 42%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">wildlife</div></div>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; pointer-events: none; background: #0e0e0e; transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease-in-out; clip-path: {{fc_m}}; opacity: {{fo_m}}"><img src="img/p12.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 600px; object-fit: cover; object-position: 50% 46%"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0) 100%)"></div><div style="position: absolute; left: 480px; width: 480px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.9); padding-top: 22px; text-align: center; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">mountains</div></div>
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 170px; pointer-events: none; background: linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,0) 100%)"></div>
 <div style="position: absolute; left: 64px; right: 64px; top: 24px; height: 108px; display: flex; justify-content: space-between; align-items: center; pointer-events: none">
 <div style="width: 320px"><a href="#" onClick="{{ home }}" style="pointer-events: auto; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0">&larr; Home</a></div>
@@ -132,29 +129,20 @@
 </template>
 <script>
 class Component extends DCLogic {
-state = { col: 'm', hov: '', full: '' };
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+state = { col: 'm', hov: '' };
 renderVals() {
-const EXPAND = true;
 const GH = {"W": 1440, "o": 3226, "w": 5333, "m": 3314};
 const c = (this.state && this.state.col) || 'm';
 const hv = (this.state && this.state.hov) || '';
-const fu = (this.state && this.state.full) || '';
-const wide = fu || hv || c;
 const idx = { o: 0, m: 1, w: 2 };
-const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (fu || k === c) return; if (!EXPAND) { this.setState({ col: k }); return; } this.setState({ full: k, hov: k }); clearTimeout(this.t1); clearTimeout(this.t2); this.t1 = setTimeout(() => this.setState({ col: k }), 600); this.t2 = setTimeout(() => this.setState({ full: '' }), 1250); };
-const v = { gh: GH[c] + 'px', gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => this.setState({ hov: '' }), home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (k !== c) this.setState({ col: k }); };
+const v = { gh: GH[c] + 'px', gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => { if (hv) this.setState({ hov: '' }); }, home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
 ['o', 'w', 'm'].forEach((k) => {
 v['pick_' + k] = pick(k);
-v['show_' + k] = c === k ? 'block' : 'none';
-v['dim_' + k] = c === k ? 0 : hv === k ? 0.4 : 1;
+v['dim_' + k] = c === k ? 0 : hv === k ? 0.45 : 1;
 v['hov_' + k] = () => { if (hv !== k) this.setState({ hov: k }); };
-v['w_' + k] = wide === k ? '640px' : '400px';
-const left = idx[k] === 0 ? 0 : (idx[wide] < idx[k] ? 640 + (idx[k] - 1) * 400 : idx[k] * 400);
-const width = wide === k ? 640 : 400;
-v['fc_' + k] = fu === k ? 'inset(0px 0px 0px 0px)' : 'inset(0px ' + (1440 - left - width) + 'px 0px ' + left + 'px)';
-v['fo_' + k] = fu === k ? 1 : 0;
-v['ink_' + k] = c === k ? '#ffffff' : '#9a9a9a';
+v['w_' + k] = c === k ? '640px' : '400px';
+v['ink_' + k] = c === k ? '#ffffff' : hv === k ? '#d0d0d0' : '#9a9a9a';
 v['rule_' + k] = c === k ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.25)';
 });
 return v;
