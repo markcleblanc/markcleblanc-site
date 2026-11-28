@@ -1,19 +1,19 @@
 <template>
 <div style="width: 1440px; box-sizing: border-box; background: #0e0e0e; color: #ffffff; font-family: Manrope, system-ui, sans-serif; padding-bottom: 96px">
 <div onMouseLeave="{{ hov_none }}" style="position: relative; height: 600px; display: flex; overflow: hidden">
-<a href="#" onClick="{{ pick_o }}" onMouseEnter="{{ hov_o }}" onFocus="{{ hov_o }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_o}}">
+<a href="#" onClick="{{ pick_o }}" onMouseEnter="{{ hov_o }}" onFocus="{{ hov_o }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width {{wt}}; width: {{w_o}}">
 <img src="img/p83.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 50%">
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_o}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_o}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.6s ease-in-out, border-color 0.6s ease-in-out; color: {{ink_o}}">ocean</div>
 </a>
-<a href="#" onClick="{{ pick_m }}" onMouseEnter="{{ hov_m }}" onFocus="{{ hov_m }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_m}}">
+<a href="#" onClick="{{ pick_m }}" onMouseEnter="{{ hov_m }}" onFocus="{{ hov_m }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width {{wt}}; width: {{w_m}}">
 <img src="img/p12.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 38%">
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_m}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 44px; border-top: 1px solid {{rule_m}}; padding-top: 22px; text-align: center; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: color 0.6s ease-in-out, border-color 0.6s ease-in-out; color: {{ink_m}}">mountains</div>
 </a>
-<a href="#" onClick="{{ pick_w }}" onMouseEnter="{{ hov_w }}" onFocus="{{ hov_w }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width 0.9s cubic-bezier(0.65, 0, 0.2, 1); width: {{w_w}}">
+<a href="#" onClick="{{ pick_w }}" onMouseEnter="{{ hov_w }}" onFocus="{{ hov_w }}" style="position: relative; display: block; flex: none; height: 600px; overflow: hidden; color: #ffffff; text-decoration: none; transition: width {{wt}}; width: {{w_w}}">
 <img src="img/p11.jpg" alt="" style="position: absolute; left: 50%; top: 0; width: 700px; margin-left: -350px; height: 600px; object-fit: cover; object-position: 50% 28%">
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 600px; background: rgba(8,8,8,0.62); transition: opacity 0.6s ease-in-out; opacity: {{dim_w}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%)"></div>
@@ -211,19 +211,19 @@ const hv = (this.state && this.state.hov) || '';
 const idx = { o: 0, m: 1, w: 2 };
 const H = (window.__vp && window.__vp.H) || 900;
 const op = (this.state && this.state.open) || null;
-const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (k !== c) { this.shut(false); this.setState({ col: k, open: null }); } };
-const v = { gh: (GH[c] + (op && op.k === c ? op.extra : 0)) + 'px',
+const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (k !== c) { this.shut(false); this.setState({ col: k, open: null, mv: 'p' }); } };
+const v = { wt: (this.state && this.state.mv === 'h') ? '0.55s cubic-bezier(0.3, 0, 0.2, 1)' : '0.9s cubic-bezier(0.65, 0, 0.2, 1)', gh: (GH[c] + (op && op.k === c ? op.extra : 0)) + 'px',
 openImg: (e) => {
 const t = e && e.target; if (!t || t.tagName !== 'IMG') return;
 if (this.openEl === t) { this.shut(true); return; }
 this.openAt(e.currentTarget.getAttribute('data-g'), t);
 },
-gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => { if (hv) this.setState({ hov: '' }); }, home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => { if (hv) this.setState({ hov: '', mv: 'h' }); }, home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
 ['o', 'w', 'm'].forEach((k) => {
 v['pick_' + k] = pick(k);
 v['dim_' + k] = c === k ? 0 : hv === k ? 0.45 : 1;
-v['hov_' + k] = () => { if (hv !== k) this.setState({ hov: k }); };
-v['w_' + k] = c === k ? '640px' : '400px';
+v['hov_' + k] = () => { if (hv !== k) this.setState({ hov: k, mv: 'h' }); };
+v['w_' + k] = (hv && hv !== c) ? (k === hv ? '470px' : k === c ? '596px' : '374px') : (c === k ? '640px' : '400px');
 v['ink_' + k] = c === k ? '#ffffff' : hv === k ? '#d0d0d0' : '#9a9a9a';
 v['rule_' + k] = c === k ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.25)';
 });
