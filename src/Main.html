@@ -47,9 +47,11 @@
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; overflow: hidden; pointer-events: none; transition: {{trWT}}; opacity: {{oWT}}">
 <div style="position: absolute; left: 0; top: 0; width: 1440px; height: 100%; background: #0e0e0e; transition: opacity 0.5s ease-in-out; opacity: {{oWTb}}"></div>
 <div style="position: absolute; left: 0; top: 0; width: 720px; height: 100%; background: #0e0e0e"></div>
-<img src="img/p03.jpg" alt="" style="position: absolute; left: 0; top: 0; max-width: none; object-fit: cover; transition: {{trWTg}}; width: {{wtW}}; height: {{wtH}}; object-position: {{wtPos}}">
-<div style="position: absolute; left: 0; height: 420px; background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.6) 45%, rgba(6,6,6,0) 100%); transition: {{trWTg}}; width: {{wtW}}; top: {{wtGA}}; opacity: {{oWTga}}"></div>
-<div style="position: absolute; left: 0; height: 300px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%); transition: {{trWTg}}; width: {{wtW}}; top: {{wtGB}}; opacity: {{oWTgb}}"></div>
+<div style="position: absolute; left: 0; top: 0; overflow: hidden; transition: {{trWTg}}; width: {{wtW}}; height: {{wtH}}">
+<img src="img/p03.jpg" alt="" style="position: absolute; left: 0; top: 0; max-width: none; width: 1440px; height: 1151.3px; transform-origin: 0px 0px; will-change: transform; transition: {{trWTi}}; transform: {{wtIt}}">
+<div style="position: absolute; left: 0; bottom: 0; width: 100%; height: 420px; background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.6) 45%, rgba(6,6,6,0) 100%); transition: {{trWTg}}; opacity: {{oWTga}}"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 100%; height: 300px; background: linear-gradient(0deg, rgba(14,14,14,1) 0%, rgba(14,14,14,0.6) 45%, rgba(14,14,14,0) 100%); transition: {{trWTg}}; opacity: {{oWTgb}}"></div>
+</div>
 <div style="position: absolute; left: 24px; width: 672px; height: 1px; background: rgba(255,255,255,0.45); transform-origin: 0px 0px; transition: {{trWTt}}; top: {{wtLy}}; transform: {{wtLt}}"></div>
 <div style="position: absolute; white-space: nowrap; font-size: 64px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; transition: {{trWTt}}; left: {{wtTx}}; top: {{wtTy}}; transform: {{wtTt}}; color: {{wtC}}">writing</div>
 </div>
@@ -121,6 +123,7 @@ const ab = st.ab || 0;
 const pf = !!st.pfull || ab > 0 || v === 'w';
 const wgo = !!st.wgo;
 const ww = this.ww || 207;
+const k0 = Math.max(H / 1151.3, 0.5);
 const px = (n) => n.toFixed(1) + 'px';
 const G = (props, on) => props.map((q) => on ? q + ' 1.1s cubic-bezier(0.65, 0, 0.2, 1)' : q + ' 0s linear 0.55s').join(', ');
 const H = (window.__vp && window.__vp.H) || 900;
@@ -148,9 +151,10 @@ oWWord: wgo ? 0 : a === 'p' ? 0 : a === 'a' ? 0.6 : 1,
 trWWord: wgo ? 'none' : 'opacity 0.3s ease-in-out',
 oWT: wgo ? 1 : 0, trWT: wgo ? 'none' : 'opacity 0.45s ease-in-out',
 oWTb: wgo ? 1 : 0,
-trWTg: G(['width', 'height', 'top', 'object-position', 'opacity'], wgo),
-wtW: wgo ? '1440px' : '720px', wtH: wgo ? '580px' : px(H), wtPos: wgo ? '50% 35%' : '66% 50%',
-wtGA: px(wgo ? 160 : H - 420), oWTga: wgo ? 0 : 1, wtGB: px(wgo ? 280 : H - 300), oWTgb: wgo ? 1 : 0,
+trWTg: G(['width', 'height', 'opacity'], wgo), trWTi: G(['transform'], wgo),
+wtW: wgo ? '1440px' : '720px', wtH: wgo ? '580px' : px(H),
+wtIt: wgo ? 'translate(0px, -199.96px) scale(1)' : 'translate(' + (-(1440 * k0 - 720) * 0.66).toFixed(2) + 'px, ' + (-(1151.3 * k0 - H) * 0.5).toFixed(2) + 'px) scale(' + k0.toFixed(5) + ')',
+oWTga: wgo ? 0 : 1, oWTgb: wgo ? 1 : 0,
 trWTt: G(['transform'], wgo) + ', color 0.5s ease-in-out',
 wtLy: px(H - 146.2), wtLt: wgo ? 'translate(72px, ' + px(445.8 - (H - 146.2)) + ') scaleX(' + (380 / 672).toFixed(5) + ')' : 'translate(0px, 0px) scaleX(1)',
 wtTx: px(360 - ww / 2), wtTy: px(H - 123.2), wtTt: wgo ? 'translate(' + px(96 - (360 - ww / 2)) + ', ' + px(468.8 - (H - 123.2)) + ')' : 'translate(0px, 0px)',
