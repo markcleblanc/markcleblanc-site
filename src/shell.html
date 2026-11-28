@@ -32,10 +32,18 @@ html,body{margin:0;height:100%;background:#0b0b0b;overflow:hidden}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
 #stage.boot *{transition:none !important}
 img{max-width:none}
+#intro{display:none}
+.intro #intro{display:flex;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#000;align-items:center;justify-content:center;opacity:1;transition:opacity 1.1s ease}
+.intro #intro.out{opacity:0;pointer-events:none}
+#intro span{font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;animation:introname 3s ease .2s both}
+#intro i{font-style:normal;font-size:.78em}
+@keyframes introname{0%{opacity:0}26%{opacity:1}46%{opacity:.4}68%{opacity:1}100%{opacity:0}}
 /*CSS*/
 </style>
 </head>
 <body>
+<script>(function(){try{if(sessionStorage.getItem('intro')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;sessionStorage.setItem('intro','1');}catch(e){return;}document.documentElement.className+=' intro';var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){var el=document.getElementById('intro');if(!el)return;el.className='out';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},1200);},Math.max(0,3000-(Date.now()-t0)));}window.addEventListener('load',go);setTimeout(go,6000);})();</script>
+<div id="intro" aria-hidden="true"><span>Mark L<i>e</i>Blanc</span></div>
 <div id="stage"></div>
 <noscript><p style="color:#fff;font-family:sans-serif;padding:24px">Mark LeBlanc, writer and photographer. This site needs JavaScript. Contact: connect@markcleblanc.com</p></noscript>
 <script>window.__DEFS=/*DEFS*/;</script>
