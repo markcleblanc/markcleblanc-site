@@ -7,7 +7,7 @@
 <div style="position: absolute; left: 390px; top: 0; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
 <dc-import name="PhotosPhone" on-home="{{ goHome }}" hint-size="390px,13029px"></dc-import>
 </div>
-<div style="position: absolute; left: 0; top: 0; z-index: 5; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #fefefe; transition: opacity 0.5s ease-in-out; opacity: {{oAb}}; pointer-events: {{peAb}}">
+<div style="position: absolute; left: 0; top: 0; z-index: 5; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #fefefe; transition: opacity 1.1s ease-in-out; opacity: {{oAb}}; pointer-events: {{peAb}}">
 <dc-import name="AboutPhone" on-home="{{ goHome }}" hint-size="390px,2560px"></dc-import>
 </div>
 
@@ -74,7 +74,7 @@ clearTimeout(this.t);
 clearTimeout(this.tp);
 if (k === 'a') { this.tp = setTimeout(() => this.setState({ pen: true }), 450); }
 this.t = setTimeout(() => this.setState({ phase: 'page' }), k === 'a' ? 450 : 1300);
-clearTimeout(this.ta); if (k === 'a') { this.ta = setTimeout(() => this.setState({ abt: true }), 1300); }
+clearTimeout(this.ta); if (k === 'a') { this.ta = setTimeout(() => this.setState({ abt: true }), 1550); }
 };
 return {
 tStage: !page ? 'translate(0px, 0px)' : sel === 'w' ? 'translate(390px, 0px)' : sel === 'p' ? 'translate(-390px, 0px)' : 'translate(0px, 0px)',
