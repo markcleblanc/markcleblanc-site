@@ -158,7 +158,7 @@ closeImg: (e) => { if (e && e.preventDefault) e.preventDefault(); if (op) this.s
 v['pick_' + k] = pick(k);
 v['fh_' + k] = (op && op.k === k ? fhOf(op) : 0) + 'px';
 v['fm_' + k] = (op && op.k === k ? 16 : 0) + 'px';
-v['fbg_' + k] = (lo && lo.k === k) ? "url('" + lo.src + "')" : 'none';
+v['fbg_' + k] = (lo && lo.k === k) ? "url('" + lo.src.replace('img/', 'img/l/') + "'), url('" + lo.src + "')" : 'none';
 v['dim_' + k] = c === k ? 0 : hv === k ? 0.45 : 1;
 v['hov_' + k] = () => { if (hv !== k) this.setState({ hov: k }); };
 v['w_' + k] = c === k ? '640px' : '400px';
