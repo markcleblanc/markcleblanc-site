@@ -1,6 +1,7 @@
 <template>
 <div style="width: 390px; box-sizing: border-box; background: #fefefe; color: #111111; font-family: Manrope, system-ui, sans-serif; padding-bottom: 56px">
 <div aria-hidden="true" style="position: sticky; top: 0; height: 0; z-index: 1; pointer-events: none"><div style="position: absolute; left: 0; top: 0; width: 390px; height: {{vh}}; background: linear-gradient(to bottom, rgba(254,254,254,1) 0%, rgba(254,254,254,1) 12%, rgba(254,254,254,0) 40%, rgba(254,254,254,0) 62%, rgba(254,254,254,1) 90%, rgba(254,254,254,1) 100%)"></div></div>
+<div aria-hidden="true" style="position: sticky; top: 0; height: 0; z-index: 1; pointer-events: none"><div style="position: absolute; left: 0; top: 0; width: 390px; height: {{vh}}; overflow: hidden"><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB1}}; opacity: {{oB1}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB2}}; opacity: {{oB2}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB3}}; opacity: {{oB3}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB4}}; opacity: {{oB4}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB5}}; opacity: {{oB5}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB6}}; opacity: {{oB6}}"></div><div style="position: absolute; left: 10px; top: 9%; width: 370px; height: 82%; background-repeat: no-repeat; background-position: 50% 50%; background-size: contain; mix-blend-mode: multiply; transition: opacity 0.9s ease-in-out; background-image: {{bB7}}; opacity: {{oB7}}"></div></div></div>
 <div style="position: relative; z-index: 2; height: 104px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px">
 <a href="#" onClick="{{ home }}" style="color: #111111; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 16px 0">&larr; Home</a>
 <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Mark L<span style="font-size: 0.78em">e</span>Blanc</div>
@@ -10,7 +11,7 @@
 <div aria-hidden="true" style="position: absolute; left: 0; bottom: -8px; width: 390px; height: 93px; background: linear-gradient(0deg, rgba(254,254,254,1) 0px, rgba(254,254,254,1) 8px, rgba(254,254,254,0.9) 20px, rgba(254,254,254,0.62) 40px, rgba(254,254,254,0.25) 66px, rgba(254,254,254,0) 93px)"></div>
 </div>
 <h1 style="position: relative; z-index: 2; margin: 0; padding: 30px 20px 26px; font-size: 72px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.95">about</h1>
-<div style="font-family: 'Mark Hand', cursive; font-variant-ligatures: common-ligatures contextual; letter-spacing: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 30px; position: relative">
+<div data-biop="1" style="font-family: 'Mark Hand', cursive; font-variant-ligatures: common-ligatures contextual; letter-spacing: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 30px; position: relative">
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; z-index: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(72,108,158,0) 0px, rgba(72,108,158,0) 22.3px, rgba(72,108,158,0.34) 22.7px, rgba(72,108,158,0.34) 23.1px, rgba(72,108,158,0) 23.5px, rgba(72,108,158,0) 30px); -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%)"></div>
 <p style="position: relative; z-index: 2; margin: 0; font-size: 21px; line-height: 30px; color: #1c1c1c">I&#39;m a writer, photographer and engineer originally from south Louisiana, now living in Salt Lake City, Utah. I&#39;m a passionately curious person, and as I get older, I find myself wanting to be less the engineer and more the artist.</p>
 <p style="position: relative; z-index: 2; margin: 0; font-size: 21px; line-height: 30px; color: #1c1c1c">I&#39;ve spent much of my adult life as an endurance athlete in the mountains climbing, skiing, cycling, running and, for many of those years, carrying a camera. I worked professionally as an outdoor photographer for about eight years with brands like Arc&#39;teryx and La Sportiva. I&#39;ve had my work published in Mountain Bike Action Magazine, Trail Runner Magazine, and USHPA Magazine. Eventually, I stepped away from professional photography because the camera was starting to rob me of the joy that led me to pick it up in the first place.</p>
@@ -32,8 +33,33 @@
 </template>
 <script>
 class Component extends DCLogic {
+state = { abi: 0 };
+componentDidMount() {
+this.bioScroll = (e) => {
+const sc = e && e.target; if (!sc || !sc.querySelector) return;
+const el = sc.querySelector('[data-biop]'); if (!el) return;
+if (this.bq) return;
+this.bq = requestAnimationFrame(() => {
+this.bq = 0;
+const ps = el.querySelectorAll('p'); if (ps.length < 8) return;
+const line = window.innerHeight * 0.55;
+const top = (i) => ps[i].getBoundingClientRect().top;
+const mid = (i) => { const r = ps[i].getBoundingClientRect(); return r.top + r.height / 2; };
+const marks = [top(1), top(2), top(3), top(4), top(5), top(6), mid(7)];
+let n = 0; for (let i = 0; i < marks.length; i++) { if (marks[i] <= line) n = i + 1; }
+if (!this.armed) { this.armed = true; this.setState({ abi: n, t: 1 }); } else if (n !== ((this.state && this.state.abi) || 0)) this.setState({ abi: n });
+});
+};
+document.addEventListener('scroll', this.bioScroll, true);
+}
+componentWillUnmount() { document.removeEventListener('scroll', this.bioScroll, true); }
 renderVals() {
-return { vh: (((window.__vp && window.__vp.H) || 844)).toFixed(1) + 'px', home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+const n = (this.state && this.state.abi) || 0;
+const v = { vh: (((window.__vp && window.__vp.H) || 844)).toFixed(1) + 'px', home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };
+const files = ['p84', 'p85', 'p86', 'p87', 'p88', 'p89', 'p91'];
+this.maxS = Math.max(this.maxS || 0, n);
+for (let i = 1; i <= 7; i++) { v['oB' + i] = n === i ? 0.2 : 0; v['bB' + i] = (this.armed && i <= this.maxS + 1) ? "url('img/" + files[i - 1] + ".jpg?2')" : 'none'; }
+return v;
 }
 }
 </script>
