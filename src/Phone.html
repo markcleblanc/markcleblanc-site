@@ -36,7 +36,7 @@
 <a href="https://www.instagram.com/markcleblanc" target="_blank" rel="noopener" aria-label="Instagram" style="display: block; padding: 10px"><img src="img/icon-instagram.png" alt="" style="height: 28px; width: auto; display: block"></a>
 <a href="https://markcleblanc.substack.com/" target="_blank" rel="noopener" aria-label="A Lot to Learn on Substack" style="display: block; padding: 10px"><img src="img/icon-substack.png" alt="" style="height: 28px; width: auto; display: block"></a>
 </div>
-<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out, color 0.5s ease-in-out; top: {{word0}}; transform: {{tW}}; color: {{cWordW}}; opacity: {{oWordW}}; pointer-events: {{peWord}}"><span style="position: absolute; top: 50%; white-space: nowrap; line-height: 1; transition: left 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), font-size 1.1s cubic-bezier(0.65, 0, 0.2, 1), letter-spacing 1.1s cubic-bezier(0.65, 0, 0.2, 1); left: {{wwL}}; transform: {{wwX}}; font-size: {{wwF}}; letter-spacing: {{wwS}}">writing</span></a>
+<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out, color 0.5s ease-in-out; top: {{word0}}; transform: {{tW}}; color: {{cWordW}}; opacity: {{oWordW}}; pointer-events: {{peWord}}"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1">writing</span></a>
 <a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oWord}}; pointer-events: {{peWord}}">about</a>
 <a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word2}}; transform: {{tP}}; opacity: {{oWord}}; pointer-events: {{peWord}}">photos</a>
 </div>
@@ -72,6 +72,7 @@ const fS = small ? 664 / 1448 : sp, fL = small ? -137 : pL, fT = small ? 104 : 0
 const tap = (k) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
 if (sel) return;
+if (k === 'w' && e && e.currentTarget && e.currentTarget.querySelector) { const sp = e.currentTarget.querySelector('span'); const bw = sp ? sp.getBoundingClientRect().width / ((window.__vp && window.__vp.s) || 1) : 0; if (bw > 50) this.ww = bw; }
 route(k === 'w' ? '/writing' : k === 'p' ? '/photos' : '/about');
 this.setState({ sel: k, phase: 'focus', flash: k === 'w' });
 clearTimeout(this.tf); this.tf = setTimeout(() => this.setState({ flash: false }), 280);
@@ -93,9 +94,8 @@ oDim: st.pen ? 0 : 1,
 oWord: sel ? 0 : 1, peWord: sel ? 'none' : 'auto',
 oWordW: sel === 'w' ? 1 : sel ? 0 : 1,
 cWordW: st.flash ? '#ff4fc3' : '#ffffff',
-wwL: wpage ? '20px' : '50%', wwX: wpage ? 'translate(0%, -50%)' : 'translate(-50%, -50%)', wwF: '66px', wwS: '-0.03em',
 oWr: st.wr ? 1 : 0, peWr: st.wr ? 'auto' : 'none',
-tW: wpage ? 'translateY(' + (243 - (w0 + 45)) + 'px)' : sel === 'w' ? 'translateY(0px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
+tW: wpage ? 'translate(' + (20 + (this.ww || 198) / 2 - 195).toFixed(2) + 'px, ' + (243 - (w0 + 45)).toFixed(2) + 'px)' : sel === 'w' ? 'translate(0px, 0px)' : (sel === 'p' || sel === 'a') ? 'translate(0px, -' + (w0 + 130) + 'px)' : 'translate(0px, 0px)',
 tA: sel === 'w' ? 'translateY(' + (H - w1 + 40) + 'px)' : sel === 'p' ? 'translateY(-' + (w1 + 130) + 'px)' : 'translateY(0px)',
 tP: sel === 'p' ? 'translateY(0px)' : (sel === 'w' || sel === 'a') ? 'translateY(' + (H - w2 + 40) + 'px)' : 'translateY(0px)',
 line0: '104px', line1: px(104 + sec), line2: px(104 + 2 * sec),
