@@ -1,7 +1,7 @@
 <template>
 <div style="width: 390px; height: 100%; position: relative; overflow: hidden; background: #0b0b0b; font-family: Manrope, system-ui, sans-serif; color: #ffffff">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 100%; transition: transform 0.8s cubic-bezier(0.65, 0, 0.2, 1); transform: {{tStage}}">
-<div style="position: absolute; left: -390px; top: 0; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
+<div style="position: absolute; left: 0; top: 0; z-index: 5; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e; transition: opacity 0.9s ease-in-out; opacity: {{oWr}}; pointer-events: {{peWr}}">
 <dc-import name="WritingPhone" on-home="{{ goHome }}" hint-size="390px,2060px"></dc-import>
 </div>
 <div style="position: absolute; left: 390px; top: 0; width: 390px; height: 100%; overflow-y: auto; overflow-x: hidden; background: #0e0e0e">
@@ -33,7 +33,7 @@
 <a href="https://www.instagram.com/markcleblanc" target="_blank" rel="noopener" aria-label="Instagram" style="display: block; padding: 10px"><img src="img/icon-instagram.png" alt="" style="height: 28px; width: auto; display: block"></a>
 <a href="https://markcleblanc.substack.com/" target="_blank" rel="noopener" aria-label="A Lot to Learn on Substack" style="display: block; padding: 10px"><img src="img/icon-substack.png" alt="" style="height: 28px; width: auto; display: block"></a>
 </div>
-<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word0}}; transform: {{tW}}; opacity: {{oWord}}; pointer-events: {{peWord}}">writing</a>
+<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word0}}; transform: {{tW}}; opacity: {{oWordW}}; pointer-events: {{peWord}}"><span style="position: absolute; top: 50%; white-space: nowrap; line-height: 1; transition: left 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), font-size 1.1s cubic-bezier(0.65, 0, 0.2, 1), letter-spacing 1.1s cubic-bezier(0.65, 0, 0.2, 1); left: {{wwL}}; transform: {{wwX}}; font-size: {{wwF}}; letter-spacing: {{wwS}}">writing</span></a>
 <a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oWord}}; pointer-events: {{peWord}}">about</a>
 <a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word2}}; transform: {{tP}}; opacity: {{oWord}}; pointer-events: {{peWord}}">photos</a>
 </div>
@@ -43,14 +43,14 @@
 </template>
 <script>
 class Component extends DCLogic {
-state = { sel: '', phase: 'idle', pen: false, abt: false };
-componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); }
+state = { sel: '', phase: 'idle', pen: false, abt: false, wr: false };
+componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); }
 applyRoute(p) {
-clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta);
-if (p.indexOf('/writing') === 0) this.setState({ sel: 'w', phase: 'page', pen: false, abt: false });
-else if (p.indexOf('/photos') === 0) this.setState({ sel: 'p', phase: 'page', pen: false, abt: false });
-else if (p.indexOf('/about') === 0) this.setState({ sel: 'a', phase: 'page', pen: true, abt: true });
-else this.setState({ sel: '', phase: 'idle', pen: false, abt: false });
+clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw);
+if (p.indexOf('/writing') === 0) this.setState({ sel: 'w', phase: 'page', pen: false, abt: false, wr: true });
+else if (p.indexOf('/photos') === 0) this.setState({ sel: 'p', phase: 'page', pen: false, abt: false, wr: false });
+else if (p.indexOf('/about') === 0) this.setState({ sel: 'a', phase: 'page', pen: true, abt: true, wr: false });
+else this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false });
 }
 renderVals() {
 const st = this.state || {};
@@ -64,6 +64,7 @@ const kp = H / 844, sp = 0.7769 * kp, sn = sp / 1.1757, pL = (390 - 1448 * sp) /
 const px = (n) => n.toFixed(1) + 'px';
 const route = (p) => { if (window.__route) window.__route(p); };
 const small = sel === 'a' && page;
+const wpage = sel === 'w' && page;
 const fS = small ? 664 / 1448 : sp, fL = small ? -137 : pL, fT = small ? 104 : 0, fN = fS / 1.1757;
 const tap = (k) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
@@ -73,11 +74,12 @@ this.setState({ sel: k, phase: 'focus' });
 clearTimeout(this.t);
 clearTimeout(this.tp);
 if (k === 'a') { this.tp = setTimeout(() => this.setState({ pen: true }), 450); }
-this.t = setTimeout(() => this.setState({ phase: 'page' }), k === 'a' ? 450 : 1300);
+this.t = setTimeout(() => this.setState({ phase: 'page' }), k === 'a' ? 450 : k === 'w' ? 1100 : 1300);
+clearTimeout(this.tw); if (k === 'w') { this.tw = setTimeout(() => this.setState({ wr: true }), 2250); }
 clearTimeout(this.ta); if (k === 'a') { this.ta = setTimeout(() => this.setState({ abt: true }), 1550); }
 };
 return {
-tStage: !page ? 'translate(0px, 0px)' : sel === 'w' ? 'translate(390px, 0px)' : sel === 'p' ? 'translate(-390px, 0px)' : 'translate(0px, 0px)',
+tStage: !page ? 'translate(0px, 0px)' : sel === 'w' ? 'translate(0px, 0px)' : sel === 'p' ? 'translate(-390px, 0px)' : 'translate(0px, 0px)',
 oW: sel === 'w' ? 1 : 0,
 oA: sel === 'a' ? 1 : 0,
 oP: sel === 'p' ? 1 : 0,
@@ -85,7 +87,10 @@ oLine: sel ? 0 : 1,
 oPen: st.pen ? 1 : 0,
 oDim: st.pen ? 0 : 1,
 oWord: sel ? 0 : 1, peWord: sel ? 'none' : 'auto',
-tW: sel === 'w' ? 'translateY(0px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
+oWordW: sel === 'w' ? 1 : sel ? 0 : 1,
+wwL: wpage ? '20px' : '50%', wwX: wpage ? 'translate(0%, -50%)' : 'translate(-50%, -50%)', wwF: wpage ? '72px' : '66px', wwS: wpage ? '-0.04em' : '-0.03em',
+oWr: st.wr ? 1 : 0, peWr: st.wr ? 'auto' : 'none',
+tW: wpage ? 'translateY(' + (165.2 - (w0 + 45)) + 'px)' : sel === 'w' ? 'translateY(0px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
 tA: sel === 'w' ? 'translateY(' + (H - w1 + 40) + 'px)' : sel === 'p' ? 'translateY(-' + (w1 + 130) + 'px)' : 'translateY(0px)',
 tP: sel === 'p' ? 'translateY(0px)' : (sel === 'w' || sel === 'a') ? 'translateY(' + (H - w2 + 40) + 'px)' : 'translateY(0px)',
 line0: '104px', line1: px(104 + sec), line2: px(104 + 2 * sec),
@@ -97,7 +102,7 @@ nL: px(fL - fN * 152), nT: px(fT - fN * 254.8), nW: px(2000 * fN), nH: px(1600 *
 tWImg: sel === 'w' ? 'translateY(120px)' : 'translateY(0px)',
 tPImg: sel === 'p' ? 'translateY(-120px)' : 'translateY(0px)',
 tapW: tap('w'), tapA: tap('a'), tapP: tap('p'),
-goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); route('/'); this.setState({ sel: '', phase: 'idle', pen: false, abt: false }); }
+goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); route('/'); this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false }); }
 };
 }
 }
