@@ -33,7 +33,7 @@
 <a href="https://www.instagram.com/markcleblanc" target="_blank" rel="noopener" aria-label="Instagram" style="display: block; padding: 10px"><img src="img/icon-instagram.png" alt="" style="height: 28px; width: auto; display: block"></a>
 <a href="https://markcleblanc.substack.com/" target="_blank" rel="noopener" aria-label="A Lot to Learn on Substack" style="display: block; padding: 10px"><img src="img/icon-substack.png" alt="" style="height: 28px; width: auto; display: block"></a>
 </div>
-<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word0}}; transform: {{tW}}; opacity: {{oWordW}}; pointer-events: {{peWord}}"><span style="position: absolute; top: 50%; white-space: nowrap; line-height: 1; transition: left 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), font-size 1.1s cubic-bezier(0.65, 0, 0.2, 1), letter-spacing 1.1s cubic-bezier(0.65, 0, 0.2, 1); left: {{wwL}}; transform: {{wwX}}; font-size: {{wwF}}; letter-spacing: {{wwS}}">writing</span></a>
+<a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out, color 0.5s ease-in-out; top: {{word0}}; transform: {{tW}}; color: {{cWordW}}; opacity: {{oWordW}}; pointer-events: {{peWord}}"><span style="position: absolute; top: 50%; white-space: nowrap; line-height: 1; transition: left 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), font-size 1.1s cubic-bezier(0.65, 0, 0.2, 1), letter-spacing 1.1s cubic-bezier(0.65, 0, 0.2, 1); left: {{wwL}}; transform: {{wwX}}; font-size: {{wwF}}; letter-spacing: {{wwS}}">writing</span></a>
 <a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oWord}}; pointer-events: {{peWord}}">about</a>
 <a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word2}}; transform: {{tP}}; opacity: {{oWord}}; pointer-events: {{peWord}}">photos</a>
 </div>
@@ -44,13 +44,13 @@
 <script>
 class Component extends DCLogic {
 state = { sel: '', phase: 'idle', pen: false, abt: false, wr: false };
-componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); }
+componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); clearTimeout(this.tf); }
 applyRoute(p) {
-clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw);
+clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); clearTimeout(this.tf);
 if (p.indexOf('/writing') === 0) this.setState({ sel: 'w', phase: 'page', pen: false, abt: false, wr: true });
-else if (p.indexOf('/photos') === 0) this.setState({ sel: 'p', phase: 'page', pen: false, abt: false, wr: false });
+else if (p.indexOf('/photos') === 0) this.setState({ sel: 'p', phase: 'page', pen: false, abt: false, wr: false, flash: false });
 else if (p.indexOf('/about') === 0) this.setState({ sel: 'a', phase: 'page', pen: true, abt: true, wr: false });
-else this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false });
+else this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false, flash: false });
 }
 renderVals() {
 const st = this.state || {};
@@ -70,7 +70,8 @@ const tap = (k) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
 if (sel) return;
 route(k === 'w' ? '/writing' : k === 'p' ? '/photos' : '/about');
-this.setState({ sel: k, phase: 'focus' });
+this.setState({ sel: k, phase: 'focus', flash: k === 'w' });
+clearTimeout(this.tf); this.tf = setTimeout(() => this.setState({ flash: false }), 280);
 clearTimeout(this.t);
 clearTimeout(this.tp);
 if (k === 'a') { this.tp = setTimeout(() => this.setState({ pen: true }), 450); }
@@ -88,6 +89,7 @@ oPen: st.pen ? 1 : 0,
 oDim: st.pen ? 0 : 1,
 oWord: sel ? 0 : 1, peWord: sel ? 'none' : 'auto',
 oWordW: sel === 'w' ? 1 : sel ? 0 : 1,
+cWordW: st.flash ? '#ff4fc3' : '#ffffff',
 wwL: wpage ? '20px' : '50%', wwX: wpage ? 'translate(0%, -50%)' : 'translate(-50%, -50%)', wwF: wpage ? '72px' : '66px', wwS: wpage ? '-0.04em' : '-0.03em',
 oWr: st.wr ? 1 : 0, peWr: st.wr ? 'auto' : 'none',
 tW: wpage ? 'translateY(' + (165.2 - (w0 + 45)) + 'px)' : sel === 'w' ? 'translateY(0px)' : (sel === 'p' || sel === 'a') ? 'translateY(-' + (w0 + 130) + 'px)' : 'translateY(0px)',
@@ -102,7 +104,7 @@ nL: px(fL - fN * 152), nT: px(fT - fN * 254.8), nW: px(2000 * fN), nH: px(1600 *
 tWImg: sel === 'w' ? 'translateY(120px)' : 'translateY(0px)',
 tPImg: sel === 'p' ? 'translateY(-120px)' : 'translateY(0px)',
 tapW: tap('w'), tapA: tap('a'), tapP: tap('p'),
-goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); route('/'); this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false }); }
+goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this.t); clearTimeout(this.tp); clearTimeout(this.ta); clearTimeout(this.tw); clearTimeout(this.tf); route('/'); this.setState({ sel: '', phase: 'idle', pen: false, abt: false, wr: false, flash: false }); }
 };
 }
 }
