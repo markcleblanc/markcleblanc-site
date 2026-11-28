@@ -29,6 +29,10 @@
 <div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line1}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; width: 390px; height: 1px; background: rgba(255,255,255,0.7); transition: opacity 0.35s ease-in-out; opacity: {{oLine}}; top: {{line2}}"></div>
 
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 70px; box-sizing: border-box; border-top: 1px solid rgba(255,255,255,0.7); display: flex; justify-content: center; align-items: center; gap: 44px; transition: opacity 0.35s ease-in-out; opacity: {{oWord}}; pointer-events: {{peWord}}">
+<a href="#" data-instagram aria-label="Instagram" style="display: block; padding: 10px"><img src="img/icon-instagram.png" alt="" style="height: 28px; width: auto; display: block"></a>
+<a href="https://markcleblanc.substack.com/" aria-label="A Lot to Learn on Substack" style="display: block; padding: 10px"><img src="img/icon-substack.png" alt="" style="height: 28px; width: auto; display: block"></a>
+</div>
 <a href="#" onClick="{{ tapW }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word0}}; transform: {{tW}}; opacity: {{oWord}}; pointer-events: {{peWord}}">writing</a>
 <a href="#" onClick="{{ tapA }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word1}}; transform: {{tA}}; opacity: {{oWord}}; pointer-events: {{peWord}}">about</a>
 <a href="#" onClick="{{ tapP }}" style="position: absolute; left: 0; width: 390px; height: 90px; display: flex; justify-content: center; align-items: center; font-size: 66px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.45s ease-in-out; top: {{word2}}; transform: {{tP}}; opacity: {{oWord}}; pointer-events: {{peWord}}">photos</a>
@@ -53,7 +57,8 @@ const st = this.state || {};
 const sel = st.sel || '';
 const page = st.phase === 'page';
 const H = (window.__vp && window.__vp.H) || 844;
-const sec = (H - 104) / 3;
+const F = 70;
+const sec = (H - 104 - F) / 3;
 const w0 = 104 + (sec - 90) / 2, w1 = w0 + sec, w2 = w0 + 2 * sec;
 const kp = H / 844, sp = 0.7769 * kp, sn = sp / 1.1757, pL = (390 - 1448 * sp) / 2;
 const px = (n) => n.toFixed(1) + 'px';
