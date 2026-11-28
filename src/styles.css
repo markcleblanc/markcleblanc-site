@@ -11,5 +11,5 @@ body{margin:0}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.rise{animation:none !important}}
 
-.ph{cursor:zoom-in;position:relative;transition:transform .35s ease,box-shadow .35s ease}
-@media (hover:hover){.ph:hover{transform:scale(1.025);z-index:2;box-shadow:0 14px 44px rgba(0,0,0,.55)}}
+.ph{cursor:zoom-in;position:relative;transition:scale .35s ease,box-shadow .35s ease}
+@media (hover:hover){.ph:hover{scale:1.025;z-index:2;box-shadow:0 14px 44px rgba(0,0,0,.55)}}
