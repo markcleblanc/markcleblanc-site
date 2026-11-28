@@ -1,6 +1,12 @@
 {
   "name": "markcleblanc-site",
   "compatibility_date": "2026-11-27",
+  // keep the workers.dev test address alongside the real domain
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mark-leblanc.com", "custom_domain": true },
+    { "pattern": "www.mark-leblanc.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     // /writing, /photos and /about are all served by index.html
