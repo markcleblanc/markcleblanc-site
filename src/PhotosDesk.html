@@ -131,78 +131,100 @@
 class Component extends DCLogic {
 state = { col: 'm', hov: '', open: null };
 scroller(el) { let sc = el; while (sc && sc !== document.body) { const o = getComputedStyle(sc).overflowY; if ((o === 'auto' || o === 'scroll') && sc.scrollHeight > sc.clientHeight) return sc; sc = sc.parentElement; } return null; }
-glide(g, y, h) {
-const sc = this.scroller(g); if (!sc) return;
+imgs(g) { return [].slice.call(g.querySelectorAll('img.ph')); }
+cell(x) { return { l: x.offsetLeft, t: x.offsetTop + (x.__ty || 0), w: x.offsetWidth }; }
+place(o) { o.el.style.transform = 'translate(' + o.cur.l + 'px, ' + o.cur.t + 'px) scale(' + (o.cur.w / o.fw) + ')'; }
+drop(o) { o.x.style.visibility = ''; if (o.el.parentNode) o.el.parentNode.removeChild(o.el); }
+wipe() {
+this.anim = null;
+const all = (this.closing || []).concat(this.ov ? [this.ov] : []);
+all.forEach((o) => { this.drop(o); });
+all.forEach((o) => { this.imgs(o.g).forEach((im) => { im.__cy = 0; im.__ty = 0; im.style.transform = ''; }); });
+this.ov = null; this.closing = []; this.pending = null;
+}
+play(g, scrollY) {
+const sc = this.scroller(g);
 const s = (window.__vp && window.__vp.s) || 1;
+let sFrom = 0, sTo = 0, sOn = false;
+if (sc && scrollY) {
 const gTop = sc.scrollTop + (g.getBoundingClientRect().top - sc.getBoundingClientRect().top) / s;
-const to = Math.max(0, gTop + y - Math.max(12, (sc.clientHeight - h) / 2));
-const from = sc.scrollTop, t0 = performance.now(), tok = this.stok = (this.stok || 0) + 1;
-const stop = () => { if (this.stok === tok) this.stok++; };
-sc.addEventListener('wheel', stop, { once: true, passive: true }); sc.addEventListener('touchstart', stop, { once: true, passive: true });
+sFrom = sc.scrollTop; sTo = Math.max(0, gTop + scrollY.y - Math.max(12, (sc.clientHeight - scrollY.h) / 2)); sOn = true;
+}
+const list = this.imgs(g); list.forEach((im) => { im.__fy = im.__cy || 0; });
+const ovs = (this.closing || []).concat(this.ov ? [this.ov] : []);
+ovs.forEach((o) => { o.from = { l: o.cur.l, t: o.cur.t, w: o.cur.w }; });
+const A = this.anim = { t0: 0 };
+const stop = () => { sOn = false; };
+if (sc) { sc.addEventListener('wheel', stop, { once: true, passive: true }); sc.addEventListener('touchstart', stop, { once: true, passive: true }); }
 const ez = (q) => q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
-const step = (n) => { if (tok !== this.stok) return; const q = Math.min(1, Math.max(0, (n - t0) / 800)); sc.scrollTop = from + (to - from) * ez(q); if (q < 1) requestAnimationFrame(step); };
-requestAnimationFrame(step);
-}
-settle(old) {
-old.style.zIndex = '2'; old.style.cursor = '';
-setTimeout(() => { if (this.openEl !== old) { old.style.zIndex = ''; old.style.transformOrigin = ''; old.style.scale = ''; old.style.boxShadow = ''; } }, 820);
-}
-chip(g) {
-let a = g.querySelector('a[data-x]');
-if (!a) {
-a = document.createElement('a'); a.href = '#'; a.setAttribute('data-x', '1'); a.textContent = 'Close ×';
-a.style.cssText = 'position: absolute; z-index: 4; padding: 10px 14px; background: rgba(10,10,10,0.55); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.35s ease';
-a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); this.shut(true); });
-g.appendChild(a);
-}
-return a;
+const step = () => {
+if (this.anim !== A) return;
+const n = performance.now(); if (!A.t0) A.t0 = n;
+const q = window.__q != null ? window.__q : Math.min(1, (n - A.t0) / 900), e = ez(q);
+list.forEach((im) => { const y = im.__fy + ((im.__ty || 0) - im.__fy) * e; if (y !== im.__cy || q === 1) { im.__cy = y; im.style.transform = y ? 'translateY(' + y + 'px)' : ''; } });
+ovs.forEach((o) => { const to = o.to || this.cell(o.x); o.cur = { l: o.from.l + (to.l - o.from.l) * e, t: o.from.t + (to.t - o.from.t) * e, w: o.from.w + (to.w - o.from.w) * e }; this.place(o); });
+if (sOn) sc.scrollTop = sFrom + (sTo - sFrom) * e;
+if (q < 1) { if (window.__q == null) requestAnimationFrame(step); return; }
+this.anim = null;
+(this.closing || []).forEach((o) => { this.drop(o); }); this.closing = [];
+if (this.ov) { this.ov.el.setAttribute('data-on', '1'); }
+};
+if (window.__q != null) step(); else requestAnimationFrame(step);
 }
 openAt(k, x) {
-const g = x.closest('[data-g]'); if (!g) return;
-const MOVE = 'transform 0.75s cubic-bezier(0.65, 0, 0.2, 1), scale 0.35s ease, box-shadow 0.35s ease';
+const g = x.closest('[data-g]'); if (!g || this.pending === x) return;
+this.pending = x;
+const go = () => {
+if (this.pending !== x) return; this.pending = null;
 const H = (window.__vp && window.__vp.H) || 900, gap = 16;
-const cols = [].slice.call(g.children).filter((d) => d.tagName === 'DIV');
+const cols = [].slice.call(g.children).filter((d) => d.tagName === 'DIV' && !d.hasAttribute('data-ov'));
 const j = cols.indexOf(x.parentElement);
-const xw = x.offsetWidth, xh = x.offsetHeight, xt = x.offsetTop, xb = xt + xh, ar = xw / xh;
+const xw = x.offsetWidth, xh = x.offsetHeight, xt = x.offsetTop, ar = xw / xh;
 const gw = g.offsetWidth, full = gw + 64;
-const fw = ar >= 1.2 ? full : Math.min(full, Math.max(H - 24, 520) * ar);
-const k0 = fw / xw, fh = xh * k0;
+const fw = ar >= 1.2 ? full : Math.min(full, Math.max(H - 24, 520) * ar), fh = fw / ar;
 let top = 0; const plan = [];
 cols.forEach((col, i) => {
 const below = [];
 [].slice.call(col.querySelectorAll('img.ph')).forEach((im) => {
-if (im === x) return;
+if (im === x) { im.__ty = 0; return; }
 const t = im.offsetTop, b = t + im.offsetHeight, mid = (t + b) / 2;
 const ab = i === j ? t < xt : i < j ? t <= xt + 60 : mid < xt;
-if (ab) { top = Math.max(top, b + gap); im.__dy = 0; } else below.push(im);
+if (ab) { top = Math.max(top, b + gap); im.__ty = 0; } else below.push(im);
 });
 plan.push({ below: below, h: col.offsetHeight });
 });
 const bottom = top + fh; let newH = bottom;
-plan.forEach((p) => { if (!p.below.length) return; const dy = bottom + gap - p.below[0].offsetTop; p.below.forEach((im) => { im.__dy = dy; }); newH = Math.max(newH, p.h + dy); });
-const old = this.openEl; if (old && old !== x) this.settle(old);
-[].slice.call(g.querySelectorAll('img.ph')).forEach((im) => { if (im === x) return; im.style.transition = MOVE; im.style.transform = im.__dy ? 'translateY(' + im.__dy + 'px)' : ''; });
-const left = (gw - fw) / 2;
-x.style.transition = MOVE; x.style.transformOrigin = '0 0'; x.style.zIndex = '3'; x.style.scale = '1'; x.style.boxShadow = 'none'; x.style.cursor = 'zoom-out';
-x.style.transform = 'translate(' + (left - x.offsetLeft) + 'px, ' + (top - xt) + 'px) scale(' + k0 + ')';
-this.openEl = x;
-const a = this.chip(g); a.style.transition = 'none'; a.style.opacity = '0'; a.style.pointerEvents = 'none';
-a.style.right = Math.max(18, gw - (left + fw) + 22) + 'px'; a.style.top = (top + 22) + 'px';
-clearTimeout(this.chipT); this.chipT = setTimeout(() => { if (this.openEl === x) { a.style.transition = 'opacity 0.35s ease'; a.style.opacity = '1'; a.style.pointerEvents = 'auto'; } }, 700);
-const src = x.getAttribute('src');
-if (src.indexOf('img/l/') < 0) { const big = new Image(); const t0 = Date.now(); big.onload = () => { setTimeout(() => { if (this.openEl === x) x.src = src.replace('img/', 'img/l/'); }, Math.max(0, 900 - (Date.now() - t0))); }; big.src = src.replace('img/', 'img/l/'); }
-if (!this.esc) { this.esc = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.openEl) this.shut(true); }); }
+plan.forEach((p) => { if (!p.below.length) return; const dy = bottom + gap - p.below[0].offsetTop; p.below.forEach((im) => { im.__ty = dy; }); newH = Math.max(newH, p.h + dy); });
+if (this.ov) { const o = this.ov; o.el.removeAttribute('data-on'); o.el.style.zIndex = '3'; o.to = null; this.closing = (this.closing || []).concat([o]); this.ov = null; }
+const hs = (x.matches && x.matches(':hover')) ? 1.025 : 1;
+const el = document.createElement('div'); el.setAttribute('data-ov', '1'); el.className = 'ov';
+el.style.cssText = 'position: absolute; left: 0; top: 0; z-index: 4; overflow: hidden; cursor: zoom-out; transform-origin: 0 0; will-change: transform; width: ' + fw + 'px; height: ' + fh + 'px';
+const src = x.currentSrc || x.src;
+const a = document.createElement('img'); a.src = src; a.alt = ''; a.style.cssText = 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block';
+el.appendChild(a);
+const chip = document.createElement('span'); chip.textContent = 'Close ×'; el.appendChild(chip);
+const o = { el: el, x: x, g: g, fw: fw, cur: { l: x.offsetLeft - xw * (hs - 1) / 2, t: xt + (x.__cy || 0) - xh * (hs - 1) / 2, w: xw * hs }, to: { l: (gw - fw) / 2, t: top, w: fw } };
+this.place(o); g.appendChild(el); x.style.visibility = 'hidden'; this.ov = o;
+if (src.indexOf('img/l/') < 0) {
+const big = new Image(); big.alt = ''; big.style.cssText = 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.5s ease';
+big.src = src.replace('img/', 'img/l/');
+const show = () => { if (!el.parentNode) return; el.insertBefore(big, chip); requestAnimationFrame(() => { requestAnimationFrame(() => { big.style.opacity = '1'; }); }); };
+if (big.decode) big.decode().then(show, () => {}); else big.onload = show;
+}
+if (!this.esc) { this.esc = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.ov) this.shut(true); }); }
 this.setState({ open: { k: k, extra: Math.max(0, Math.ceil(newH - g.offsetHeight)) } });
-this.glide(g, top, fh);
+this.play(g, { y: top, h: fh });
+};
+if (x.decode && x.complete) { x.decode().then(go, go); setTimeout(go, 120); } else go();
 }
 shut(follow) {
-const x = this.openEl; if (!x) return;
-const g = x.closest('[data-g]');
-this.openEl = null;
-[].slice.call(g.querySelectorAll('img.ph')).forEach((im) => { im.style.transform = ''; });
-this.settle(x);
-const a = g.querySelector('a[data-x]'); if (a) { a.style.transition = 'opacity 0.15s ease'; a.style.opacity = '0'; a.style.pointerEvents = 'none'; }
-if (follow) { this.setState({ open: null }); this.glide(g, x.offsetTop, x.offsetHeight); } else { this.stok = (this.stok || 0) + 1; }
+this.pending = null;
+if (!follow) { this.wipe(); return; }
+const o = this.ov; if (!o) return;
+this.imgs(o.g).forEach((im) => { im.__ty = 0; });
+o.el.removeAttribute('data-on'); o.to = null; this.closing = (this.closing || []).concat([o]); this.ov = null;
+this.setState({ open: null });
+this.play(o.g, { y: o.x.offsetTop, h: o.x.offsetHeight });
 }
 renderVals() {
 const GH = {"W": 1440, "o": 3226, "w": 5333, "m": 3314};
@@ -214,8 +236,9 @@ const op = (this.state && this.state.open) || null;
 const pick = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (k !== c) { this.shut(false); this.setState({ col: k, open: null, mv: 'p' }); } };
 const v = { wt: (this.state && this.state.mv === 'h') ? '0.55s cubic-bezier(0.3, 0, 0.2, 1)' : '0.9s cubic-bezier(0.65, 0, 0.2, 1)', gh: (GH[c] + (op && op.k === c ? op.extra : 0)) + 'px',
 openImg: (e) => {
-const t = e && e.target; if (!t || t.tagName !== 'IMG') return;
-if (this.openEl === t) { this.shut(true); return; }
+const t = e && e.target; if (!t) return;
+if (t.closest && t.closest('[data-ov]')) { if (this.ov && this.ov.el === t.closest('[data-ov]')) this.shut(true); return; }
+if (t.tagName !== 'IMG') return;
 this.openAt(e.currentTarget.getAttribute('data-g'), t);
 },
 gx: 'translateX(-' + (idx[c] * GH.W) + 'px)', hov_none: () => { if (hv) this.setState({ hov: '', mv: 'h' }); }, home: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onHome) this.props.onHome(e); } };

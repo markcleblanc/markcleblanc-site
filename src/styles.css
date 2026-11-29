@@ -13,3 +13,6 @@ body{margin:0}
 
 .ph{cursor:zoom-in;position:relative;transition:scale .35s ease,box-shadow .35s ease}
 @media (hover:hover){.ph:hover{scale:1.025;z-index:2;box-shadow:0 14px 44px rgba(0,0,0,.55)}}
+
+.ov span{position:absolute;top:22px;right:22px;padding:10px 14px;background:rgba(10,10,10,.55);color:#fff;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.ov[data-on] span{opacity:1;transition:opacity .45s ease .1s}
