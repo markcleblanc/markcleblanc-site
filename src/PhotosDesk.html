@@ -180,21 +180,25 @@ const H = (window.__vp && window.__vp.H) || 900, gap = 16;
 const cols = [].slice.call(g.children).filter((d) => d.tagName === 'DIV' && !d.hasAttribute('data-ov'));
 const j = cols.indexOf(x.parentElement);
 const xw = x.offsetWidth, xh = x.offsetHeight, xt = x.offsetTop, ar = xw / xh;
-const gw = g.offsetWidth, full = gw + 64;
-const fw = ar >= 1.2 ? full : Math.min(full, Math.max(H - 24, 520) * ar), fh = fw / ar;
-let top = 0; const plan = [];
-cols.forEach((col, i) => {
-const below = [];
-[].slice.call(col.querySelectorAll('img.ph')).forEach((im) => {
-if (im === x) { im.__ty = 0; return; }
-const t = im.offsetTop, b = t + im.offsetHeight, mid = (t + b) / 2;
-const ab = i === j ? t < xt : i < j ? t <= xt + 60 : mid < xt;
-if (ab) { top = Math.max(top, b + gap); im.__ty = 0; } else below.push(im);
+const list0 = this.imgs(g); list0.forEach((im) => { im.__ty = 0; });
+const items = (col) => [].slice.call(col.querySelectorAll('img.ph'));
+const sw = 2 * xw + gap;
+const fw = Math.min(sw, Math.max(H - 24, 520) * ar), fh = fw / ar;
+let best = null;
+(j === 0 ? [1] : j === cols.length - 1 ? [j - 1] : [j + 1, j - 1]).forEach((b) => {
+const its = items(cols[b]);
+for (let n = 0; n <= its.length; n++) {
+const next = n ? its[n - 1].offsetTop + its[n - 1].offsetHeight + gap : 0;
+if (next > xt + xh) break;
+const T = Math.max(xt, next), cost = (T - xt) + (T - next);
+if (!best || cost < best.cost - 1) best = { b: b, n: n, T: T, cost: cost, its: its };
+}
 });
-plan.push({ below: below, h: col.offsetHeight });
-});
-const bottom = top + fh; let newH = bottom;
-plan.forEach((p) => { if (!p.below.length) return; const dy = bottom + gap - p.below[0].offsetTop; p.below.forEach((im) => { im.__ty = dy; }); newH = Math.max(newH, p.h + dy); });
+const top = best.T, bottom = top + fh; let newH = bottom;
+const push = (arr, col) => { if (!arr.length) return; const dy = bottom + gap - arr[0].offsetTop; arr.forEach((im) => { im.__ty = dy; }); newH = Math.max(newH, col.offsetHeight + dy); };
+const mine = items(cols[j]); push(mine.slice(mine.indexOf(x) + 1), cols[j]);
+push(best.its.slice(best.n), cols[best.b]);
+const bandLeft = Math.min(cols[j].offsetLeft, cols[best.b].offsetLeft) + (sw - fw) / 2;
 if (this.ov) { const o = this.ov; o.el.removeAttribute('data-on'); o.el.style.zIndex = '3'; o.to = null; this.closing = (this.closing || []).concat([o]); this.ov = null; }
 const hs = (x.matches && x.matches(':hover')) ? 1.025 : 1;
 const el = document.createElement('div'); el.setAttribute('data-ov', '1'); el.className = 'ov';
@@ -203,7 +207,7 @@ const src = x.currentSrc || x.src;
 const a = document.createElement('img'); a.src = src; a.alt = ''; a.style.cssText = 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block';
 el.appendChild(a);
 const chip = document.createElement('span'); chip.textContent = 'Close ×'; el.appendChild(chip);
-const o = { el: el, x: x, g: g, fw: fw, cur: { l: x.offsetLeft - xw * (hs - 1) / 2, t: xt + (x.__cy || 0) - xh * (hs - 1) / 2, w: xw * hs }, to: { l: (gw - fw) / 2, t: top, w: fw } };
+const o = { el: el, x: x, g: g, fw: fw, cur: { l: x.offsetLeft - xw * (hs - 1) / 2, t: xt + (x.__cy || 0) - xh * (hs - 1) / 2, w: xw * hs }, to: { l: bandLeft, t: top, w: fw } };
 this.place(o); g.appendChild(el); x.style.visibility = 'hidden'; this.ov = o;
 if (src.indexOf('img/l/') < 0) {
 const big = new Image(); big.alt = ''; big.style.cssText = 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.5s ease';
